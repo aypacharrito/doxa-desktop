@@ -13,13 +13,13 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 from zoneinfo import ZoneInfo
 
-from forgemind.browser_intent import browser_task_from_chat
-from forgemind.calendar_connector import (SERVICE, CalendarError, EventDraft, GoogleCalendar, KeyringStore,
+from cove.browser_intent import browser_task_from_chat
+from cove.calendar_connector import (SERVICE, CalendarError, EventDraft, GoogleCalendar, KeyringStore,
                                           NotConnected, event_lines, new_event_id)
-from forgemind.calendar_intent import (build_draft, calendar_query_day, describe, is_calendar_request,
+from cove.calendar_intent import (build_draft, calendar_query_day, describe, is_calendar_request,
                                        parse_clock, parse_event_request)
-from forgemind.config import Settings
-from forgemind.quick_actions import local_brief
+from cove.config import Settings
+from cove.quick_actions import local_brief
 
 LA = ZoneInfo("America/Los_Angeles")
 NOW = datetime(2026, 11, 3, 10, 0, tzinfo=LA)  # a Tuesday
@@ -356,7 +356,7 @@ class ConnectorTests(unittest.TestCase):
             self.assertEqual(store.get(), {"refresh_token": "r"})
             store.clear()
             self.assertIsNone(store.get())
-        self.assertEqual(SERVICE, "ForgeMind.Calendar")
+        self.assertEqual(SERVICE, "Cove.Calendar")
 
 
 class BriefTests(unittest.TestCase):
@@ -375,7 +375,7 @@ class BriefTests(unittest.TestCase):
 
 
 class FakeApp(tk.Tk):
-    """Just enough of ForgeMindApp for the calendar card."""
+    """Just enough of CoveApp for the calendar card."""
 
     def __init__(self, calendar):
         super().__init__()
@@ -421,7 +421,7 @@ class CardTests(unittest.TestCase):
         self.assertEqual(self.errors, [])
 
     def offer(self, text):
-        from forgemind import calendar_ui
+        from cove import calendar_ui
         with patch.object(calendar_ui, "calendar_now", return_value=NOW):
             calendar_ui.offer_event(self.app, text)
         self.app.update()
@@ -480,7 +480,7 @@ class CardTests(unittest.TestCase):
 
     def test_not_connected_opens_settings_instead(self):
         self.app.calendar = GoogleCalendar(store=MemoryStore(), http=Mock())
-        from forgemind import calendar_ui
+        from cove import calendar_ui
         reply = calendar_ui.offer_event(self.app, "put lunch on my calendar tomorrow at noon")
         self.app.update()
         self.assertIn("isn't connected", reply)
@@ -490,7 +490,7 @@ class CardTests(unittest.TestCase):
 
 class PhoneTests(unittest.TestCase):
     def test_phone_request_only_opens_the_card_on_the_pc(self):
-        from forgemind.phone_delegate import AppPhoneDelegate
+        from cove.phone_delegate import AppPhoneDelegate
         calendar, google, _ = connected_calendar()
         app = SimpleNamespace(calendar=calendar, events=__import__("queue").Queue(), db=Mock())
         events = list(AppPhoneDelegate(app).chat_stream("put my 3pm call with the Garcias on my calendar tomorrow"))
@@ -500,10 +500,10 @@ class PhoneTests(unittest.TestCase):
         self.assertEqual(google.api_calls("POST"), [])
 
     def test_phone_can_ask_whats_on_today(self):
-        from forgemind.phone_delegate import AppPhoneDelegate
+        from cove.phone_delegate import AppPhoneDelegate
         calendar, _, _ = connected_calendar()
         app = SimpleNamespace(calendar=calendar, events=__import__("queue").Queue(), db=Mock())
-        with patch("forgemind.phone_delegate.calendar_now", return_value=NOW):
+        with patch("cove.phone_delegate.calendar_now", return_value=NOW):
             events = list(AppPhoneDelegate(app).chat_stream("what's on my calendar today?"))
         self.assertIn("Call with the Garcias", events[-1]["reply"])
         self.assertIn("You have 2 events today", events[-1]["reply"])

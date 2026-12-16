@@ -1,7 +1,7 @@
 import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock
-from forgemind.phone_delegate import AppPhoneDelegate
+from cove.phone_delegate import AppPhoneDelegate
 
 class PhoneCloudTests(unittest.TestCase):
     def test_cloud_receives_only_explicit_prompt(self):
@@ -55,7 +55,7 @@ class NewMessageTakesOverTests(unittest.TestCase):
         import threading
         from unittest import mock
         delegate, started, release = self.make()
-        with mock.patch("forgemind.phone_delegate.Settings", lambda **kw: SimpleNamespace(auto_research=False)):
+        with mock.patch("cove.phone_delegate.Settings", lambda **kw: SimpleNamespace(auto_research=False)):
             old = delegate.chat_stream("research everything about Etsy")
             first = next(old)  # the phone got the first words, then disconnected: nobody reads `old` any more
             self.assertEqual(first["text"], "first words ")
@@ -73,7 +73,7 @@ class NewMessageTakesOverTests(unittest.TestCase):
         from unittest import mock
         delegate, started, release = self.make()
         release.set()
-        with mock.patch("forgemind.phone_delegate.Settings", lambda **kw: SimpleNamespace(auto_research=False)):
+        with mock.patch("cove.phone_delegate.Settings", lambda **kw: SimpleNamespace(auto_research=False)):
             delegate.chat_stream("dropped before the first byte")  # never iterated (connection failed)
             events = list(delegate.chat_stream("next message"))
         self.assertEqual(events[-1]["type"], "done")

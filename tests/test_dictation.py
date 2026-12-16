@@ -8,9 +8,9 @@ from unittest import mock
 
 import numpy as np
 
-from forgemind import dictation
-from forgemind.config import Settings
-from forgemind.warehouses import KEYS, WarehouseBots
+from cove import dictation
+from cove.config import Settings
+from cove.warehouses import KEYS, WarehouseBots
 
 
 class FakeStream:
@@ -40,7 +40,7 @@ class DictationTests(unittest.TestCase):
         self.assertTrue(d.recording)
         tone = (np.sin(np.arange(16000) / 5) * 0.05).astype("float32").reshape(-1, 1)
         streams[0].callback(tone, len(tone), None, None)
-        with mock.patch("forgemind.cloud_voice.transcribe_file", return_value="quote this customer on Mercury") as stt:
+        with mock.patch("cove.cloud_voice.transcribe_file", return_value="quote this customer on Mercury") as stt:
             d.toggle()
             self.assertTrue(done.wait(5))
         self.assertTrue(streams[0].stopped)

@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import unittest
 
-from forgemind.config import Settings
-from forgemind.engine import LocalEngine
+from cove.config import Settings
+from cove.engine import LocalEngine
 
 
 class ByteTokenizer:

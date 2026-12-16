@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from forgemind.runtime import prepare_windows_dlls
+from cove.runtime import prepare_windows_dlls
 
 
 paths = prepare_windows_dlls()

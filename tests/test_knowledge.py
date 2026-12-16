@@ -2,8 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from forgemind import knowledge
-from forgemind.agent import DoxaTools, TOOL_SPECS
+from cove import knowledge
+from cove.agent import DoxaTools, TOOL_SPECS
 
 SAMPLE = """# Doxa Knowledge
 

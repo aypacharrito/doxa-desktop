@@ -7,12 +7,12 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from forgemind.autopilot import Autopilot
-from forgemind.brain import Brain, effort_for, redact, wants_cloud
-from forgemind.claude_brain import PRICE, ClaudeBrain
-from forgemind.cloud_brain import CloudBrain, CloudBudget
-from forgemind.config import Settings
-from forgemind.task_queue import TaskQueue
+from cove.autopilot import Autopilot
+from cove.brain import Brain, effort_for, redact, wants_cloud
+from cove.claude_brain import PRICE, ClaudeBrain
+from cove.cloud_brain import CloudBrain, CloudBudget
+from cove.config import Settings
+from cove.task_queue import TaskQueue
 
 
 class FakeLocal:
@@ -269,7 +269,7 @@ class OpenAIStreamTests(unittest.TestCase):
         def transport(url, **kwargs):
             sent.update(kwargs)
             return SimpleNamespace(ok=True, status_code=200, iter_lines=lambda: iter(lines))
-        import forgemind.cloud_brain as cb
+        import cove.cloud_brain as cb
         original = cb.windows_key
         cb.windows_key = lambda data, encrypt: b"sk-test"
         try:
@@ -302,7 +302,7 @@ class AutopilotLeadsTests(unittest.TestCase):
         self.assertIn("never bind", prompt.lower().replace("never bind or quote", "never bind"))
 
     def test_listening_does_not_block_scheduled_work(self):
-        from forgemind import autopilot
+        from cove import autopilot
         source = Path(autopilot.__file__).read_text(encoding="utf-8")
         self.assertNotIn("getattr(getattr(self.app,'voice',None),'enabled',False)", source)
 
@@ -315,7 +315,7 @@ class PrivateGpuTests(unittest.TestCase):
     """the owner 2026-11-09: "this idea, I just want it to stay in the GPU"."""
 
     def test_private_messages_go_to_the_gpu_and_never_into_cloud_history(self):
-        from forgemind.brain import Brain, PRIVATE
+        from cove.brain import Brain, PRIVATE
         brain = Brain.__new__(Brain)
         brain.build_context = lambda memories, web: ""
         self.assertTrue(PRIVATE.match("private: my Web Studio pricing idea"))
@@ -327,7 +327,7 @@ class PrivateGpuTests(unittest.TestCase):
         from types import SimpleNamespace
         settings = SimpleNamespace(personal_brief="", owner_name="", brain_mode="auto")
         from unittest import mock
-        with mock.patch("forgemind.brain.personal_context", return_value=""),                 mock.patch("forgemind.brain.system_prompt_for", return_value="sys"):
+        with mock.patch("cove.brain.personal_context", return_value=""),                 mock.patch("cove.brain.system_prompt_for", return_value="sys"):
             system, turns = brain._cloud_request(history, "next question", settings, [], [])
         sent = " ".join(t["content"] for t in turns)
         self.assertNotIn("secret plan", sent)

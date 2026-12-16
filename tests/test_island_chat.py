@@ -7,9 +7,9 @@ import time
 import unittest
 from pathlib import Path
 
-from forgemind.island_chat import IslandChat
-from forgemind.upgrades import UpgradeLab, UpgradeStore
-from forgemind.warehouses import WarehouseBots
+from cove.island_chat import IslandChat
+from cove.upgrades import UpgradeLab, UpgradeStore
+from cove.warehouses import WarehouseBots
 
 ISLANDS = {"prime": ("Command", "Doxa", "Runs everything."), "lab": ("Research Lab", "Tinker", "Upgrades."),
            "trading": ("Trading", "Oracle", "Paper trading.")}

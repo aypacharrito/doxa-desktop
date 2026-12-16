@@ -1,6 +1,6 @@
-# How ForgeMind should grow
+# How Cove should grow
 
-ForgeMind improves through four inspectable layers:
+Cove improves through four inspectable layers:
 
 1. **Pinned memory** — stable user facts and preferences. Add one by typing `Remember: ...`.
 2. **Indexed knowledge** — repositories, notes, PDFs, standards, and project decisions.
@@ -9,7 +9,7 @@ ForgeMind improves through four inspectable layers:
 
 ## Correction format
 
-When correcting ForgeMind, use:
+When correcting Cove, use:
 
 ```text
 Remember: When working on [project], [specific fact or preference].

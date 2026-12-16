@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from forgemind.training import TrainingLab
+from cove.training import TrainingLab
 
 
 class TrainingLabTests(unittest.TestCase):

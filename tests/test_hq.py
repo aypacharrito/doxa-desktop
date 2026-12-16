@@ -6,7 +6,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from forgemind.phone_bridge import PhoneAccess, PhoneServer
+from cove.phone_bridge import PhoneAccess, PhoneServer
 from test_phone_access import FakeDelegate
 
 
@@ -21,7 +21,7 @@ class HQTests(unittest.TestCase):
         self.created = []
 
         def character(key):
-            from forgemind.phone_bridge import PhoneError
+            from cove.phone_bridge import PhoneError
             if key != "edit":
                 raise PhoneError(404, "No picture for that character.")
             return b"PNG fake", "image/png"
@@ -87,7 +87,7 @@ class Hq3dTests(unittest.TestCase):
 
     def test_the_3d_world_is_bundled_and_wired_with_a_fallback(self):
         from pathlib import Path
-        web = Path(__file__).resolve().parents[1] / "forgemind" / "phone_web"
+        web = Path(__file__).resolve().parents[1] / "cove" / "phone_web"
         html = (web / "hq.html").read_text("utf-8")
         self.assertIn('<script type="module" src="hq3d-boot.js"></script>', html)
         boot = (web / "hq3d-boot.js").read_text("utf-8")

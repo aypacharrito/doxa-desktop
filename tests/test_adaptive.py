@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import unittest
 
-from forgemind.adaptive import (
+from cove.adaptive import (
     evolution_goal_from_chat,
     learning_items,
     should_search_web,

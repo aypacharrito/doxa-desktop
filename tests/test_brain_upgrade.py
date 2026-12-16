@@ -1,9 +1,9 @@
 from datetime import datetime
 import unittest
-from forgemind.answer_filter import AnswerFilter
-from forgemind.local_tools import clock_reply
-from forgemind.engine import LocalEngine
-from forgemind.config import Settings
+from cove.answer_filter import AnswerFilter
+from cove.local_tools import clock_reply
+from cove.engine import LocalEngine
+from cove.config import Settings
 
 
 class BrainUpgradeTests(unittest.TestCase):

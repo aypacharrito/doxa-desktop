@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from forgemind.capability_library import relevant_playbooks
+from cove.capability_library import relevant_playbooks
 
 
 class CapabilityLibraryTests(unittest.TestCase):

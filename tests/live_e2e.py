@@ -15,13 +15,13 @@ from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from forgemind.agent import DoxaTools  # noqa: E402
-from forgemind.brain import Brain  # noqa: E402
-from forgemind.claude_brain import ClaudeBrain  # noqa: E402
-from forgemind.cloud_brain import CloudBrain, CloudBudget  # noqa: E402
-from forgemind.code_mode import CodeRunner  # noqa: E402
-from forgemind.config import Settings, app_data_dir  # noqa: E402
-from forgemind.plugins import PluginStore  # noqa: E402
+from cove.agent import DoxaTools  # noqa: E402
+from cove.brain import Brain  # noqa: E402
+from cove.claude_brain import ClaudeBrain  # noqa: E402
+from cove.cloud_brain import CloudBrain, CloudBudget  # noqa: E402
+from cove.code_mode import CodeRunner  # noqa: E402
+from cove.config import Settings, app_data_dir  # noqa: E402
+from cove.plugins import PluginStore  # noqa: E402
 
 work = Path(tempfile.mkdtemp(prefix="doxa-e2e-"))
 settings = Settings.load()

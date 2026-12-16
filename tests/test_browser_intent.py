@@ -1,6 +1,6 @@
 import unittest
 
-from forgemind.browser_intent import browser_task_from_chat, is_web_task
+from cove.browser_intent import browser_task_from_chat, is_web_task
 
 
 class BrowserIntentTests(unittest.TestCase):

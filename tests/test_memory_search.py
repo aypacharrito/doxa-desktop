@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from forgemind.database import MemoryDB
+from cove.database import MemoryDB
 
 
 class MemorySearchTests(unittest.TestCase):

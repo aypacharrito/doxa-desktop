@@ -1,11 +1,11 @@
 # Controlled project workspace
 
-ForgeMind treats an owner-selected software repository differently from ordinary indexed knowledge.
+Cove treats an owner-selected software repository differently from ordinary indexed knowledge.
 
 ## Project workflow
 
 1. Map and index the original project as read-only knowledge.
-2. Create a separate candidate copy under ForgeMind's application data.
+2. Create a separate candidate copy under Cove's application data.
 3. Exclude dependency caches, build outputs, version-control metadata, and common secret files.
 4. Make or inspect proposed changes only in the candidate.
 5. Display the exact unified difference from the original.

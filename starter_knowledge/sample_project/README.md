@@ -2,7 +2,7 @@
 
 CodeAtlas is a deliberately small Python project for exercising repository understanding. It scans a folder of Python files and reports file counts, line counts, functions, classes, and TODO markers.
 
-Questions to ask ForgeMind after indexing:
+Questions to ask Cove after indexing:
 
 - Explain the architecture of CodeAtlas.
 - Where would I add support for JavaScript files?

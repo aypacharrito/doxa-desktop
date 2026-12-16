@@ -5,7 +5,7 @@ import types
 import unittest
 from unittest.mock import patch
 
-from forgemind.web import extract_urls, research_web
+from cove.web import extract_urls, research_web
 
 
 class FakeDDGS:

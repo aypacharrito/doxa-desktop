@@ -10,37 +10,37 @@ owner's data. The person using this folder owns this copy and is free to change 
   see errors.
 - Tests: `.venv\Scripts\python.exe tests\run_per_file.py` (each file in its own process; Tk tests cannot share one).
 - Never run a second copy of the app while Doxa is open: both use port 8790.
-- Data folder: `%LOCALAPPDATA%\ForgeMind` (sqlite memory, settings, encrypted keys). Do not read key files or
+- Data folder: `%LOCALAPPDATA%\Cove` (sqlite memory, settings, encrypted keys). Do not read key files or
   print keys, tokens or the phone access key.
 
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `app.py` | The Tk app (`ForgeMindApp`): wiring, `send()` routing, event drain, timers |
-| `forgemind/jarvis_ui.py` | Theme and widgets (dark, gold orb), home screen, sidebar, settings window |
-| `forgemind/config.py` | `Settings`, system prompts, `system_prompt_for` |
-| `forgemind/engine.py` | Local model (llama.cpp, GGUF) |
-| `forgemind/brain.py` | Routes a message to local / OpenAI / Claude / others; Chat and Work lanes, failover |
-| `forgemind/claude_brain.py`, `cloud_brain.py`, `extra_brains.py` | Claude, OpenAI, Gemini / Kimi / OpenCode Go clients and budgets |
-| `forgemind/agent.py` | Claude's tools in chat (web search, run_command, files, screen, Doxa panels) |
-| `forgemind/code_mode.py`, `code_view.py` | Code mode: Codex / Claude Code jobs, follow-ups, reports |
-| `forgemind/browser_agent.py`, `browser_control.py` | Browser tasks (Playwright + Edge) with approval gates |
-| `forgemind/screen_agent.py`, `screen_read.py`, `computer.py` | Screen control and fast screen reading |
-| `forgemind/voice.py`, `whisper_listen.py`, `cloud_voice.py`, `dictation.py` | Wake word, hearing, speaking |
-| `forgemind/plugins.py`, `plugin_catalog.py`, `mcp_oauth.py`, `plugins_ui.py` | Plugins (remote MCP servers, browser sign-in) |
-| `forgemind/phone_bridge.py`, `phone_delegate.py`, `phone_web/` | Phone server, tunnel, PWA and the HQ pages |
-| `forgemind/hq_data.py`, `warehouses.py`, `team.py`, `upgrades.py`, `island_chat.py`, `island_art.py` | HQ islands, research bots, marketing team, self-upgrades |
-| `forgemind/sites.py`, `publish.py` | Website builder and publishing to Cloudflare Workers |
-| `forgemind/products.py`, `experiments.py`, `tickets.py`, `reels.py`, `trading_arena.py` | Product research, quote check, traffic ticket helper, reel downloads, paper trading |
-| `forgemind/pacifica.py`, `pacifica_ui.py`, `business_connections.py` | CRM connection built for the original owner; inert without a token |
+| `app.py` | The Tk app (`CoveApp`): wiring, `send()` routing, event drain, timers |
+| `cove/jarvis_ui.py` | Theme and widgets (dark, gold orb), home screen, sidebar, settings window |
+| `cove/config.py` | `Settings`, system prompts, `system_prompt_for` |
+| `cove/engine.py` | Local model (llama.cpp, GGUF) |
+| `cove/brain.py` | Routes a message to local / OpenAI / Claude / others; Chat and Work lanes, failover |
+| `cove/claude_brain.py`, `cloud_brain.py`, `extra_brains.py` | Claude, OpenAI, Gemini / Kimi / OpenCode Go clients and budgets |
+| `cove/agent.py` | Claude's tools in chat (web search, run_command, files, screen, Doxa panels) |
+| `cove/code_mode.py`, `code_view.py` | Code mode: Codex / Claude Code jobs, follow-ups, reports |
+| `cove/browser_agent.py`, `browser_control.py` | Browser tasks (Playwright + Edge) with approval gates |
+| `cove/screen_agent.py`, `screen_read.py`, `computer.py` | Screen control and fast screen reading |
+| `cove/voice.py`, `whisper_listen.py`, `cloud_voice.py`, `dictation.py` | Wake word, hearing, speaking |
+| `cove/plugins.py`, `plugin_catalog.py`, `mcp_oauth.py`, `plugins_ui.py` | Plugins (remote MCP servers, browser sign-in) |
+| `cove/phone_bridge.py`, `phone_delegate.py`, `phone_web/` | Phone server, tunnel, PWA and the HQ pages |
+| `cove/hq_data.py`, `warehouses.py`, `team.py`, `upgrades.py`, `island_chat.py`, `island_art.py` | HQ islands, research bots, marketing team, self-upgrades |
+| `cove/sites.py`, `publish.py` | Website builder and publishing to Cloudflare Workers |
+| `cove/products.py`, `experiments.py`, `tickets.py`, `reels.py`, `trading_arena.py` | Product research, quote check, traffic ticket helper, reel downloads, paper trading |
+| `cove/pacifica.py`, `pacifica_ui.py`, `business_connections.py` | CRM connection built for the original owner; inert without a token |
 | `mobile/` | Expo phone app (SDK 58) |
 | `tests/` | unittest suite; `live_*.py` scripts spend real AI budget and are run on purpose only |
 
 ## Names that must stay
 
-Renaming these loses saved data or breaks launch: `%LOCALAPPDATA%\ForgeMind`, keyring services
-`"ForgeMind Jarvis"`, `"ForgeMind.Calendar"`, `"Doxa Plugins"`, `"Doxa Pacifica"`, the `forgemind` package, the
+Renaming these loses saved data or breaks launch: `%LOCALAPPDATA%\Cove`, keyring services
+`"Cove Jarvis"`, `"Cove.Calendar"`, `"Doxa Plugins"`, `"Doxa Pacifica"`, the `cove` package, the
 `jarvis.key` localStorage key in the phone page, and the island keys (`pacifica`, `stenos`, ...) used in saved state.
 Display names can change freely.
 

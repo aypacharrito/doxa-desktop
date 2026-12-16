@@ -8,10 +8,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from forgemind import experiments, sites
-from forgemind.config import Settings
-from forgemind.phone_delegate import AppPhoneDelegate
-from forgemind.sites_ui import site_request
+from cove import experiments, sites
+from cove.config import Settings
+from cove.phone_delegate import AppPhoneDelegate
+from cove.sites_ui import site_request
 
 BRIEF = dict(name="Casa Luna Kitchen", kind="Mexican restaurant", city="Van Nuys, CA", phone="(818) 555-0142",
              address="14500 Sherman Way", hours="Mon–Thu 10am–9pm\nFri–Sat 10am–11pm",
@@ -141,7 +141,7 @@ class QuoteCheckTests(unittest.TestCase):
 
 class RoutingTests(unittest.TestCase):
     def test_desktop_opens_the_builder(self):
-        from app import ForgeMindApp
+        from app import CoveApp
         opened, text = [], "build a website for Casa Luna Kitchen"
         fake = SimpleNamespace(_voice_dispatch=False, _voice_turn=False, busy=False,
                                input=SimpleNamespace(get=lambda *a: text, delete=lambda *a: None),
@@ -149,7 +149,7 @@ class RoutingTests(unittest.TestCase):
                                _append=lambda *a: None, refresh_all=lambda: None,
                                show_website_builder=lambda name: opened.append(name))
         with mock.patch("app.parse_command", return_value=None):
-            ForgeMindApp.send(fake)
+            CoveApp.send(fake)
         self.assertEqual(opened, ["Casa Luna Kitchen"])
 
     def test_phone_opens_the_builder_on_the_pc(self):

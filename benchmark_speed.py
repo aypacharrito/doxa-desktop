@@ -9,8 +9,8 @@ import gc
 import time
 from pathlib import Path
 
-from forgemind.config import SYSTEM_PROMPT, Settings, system_prompt_for
-from forgemind.runtime import prepare_windows_dlls
+from cove.config import SYSTEM_PROMPT, Settings, system_prompt_for
+from cove.runtime import prepare_windows_dlls
 
 QUESTION = "Hey Doxa, what should I focus on this afternoon to follow up with my insurance leads?"
 HISTORY = [

@@ -5,7 +5,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from forgemind.connections import _extract_repository, parse_github_repository
+from cove.connections import _extract_repository, parse_github_repository
 
 
 class ConnectionTests(unittest.TestCase):

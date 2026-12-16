@@ -6,9 +6,9 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from forgemind import hq_data
-from forgemind.upgrades import AUTO_BUILDS_PER_DAY, AUTO_GUARD, UpgradeLab, UpgradeStore
-from forgemind.warehouses import BACKOFF, KEYS, WarehouseBots
+from cove import hq_data
+from cove.upgrades import AUTO_BUILDS_PER_DAY, AUTO_GUARD, UpgradeLab, UpgradeStore
+from cove.warehouses import BACKOFF, KEYS, WarehouseBots
 
 PAGES = [SimpleNamespace(title="Etsy trends", url="https://a.test/etsy", snippet="", evidence="Pet portrait mugs sell 2k/mo."),
          SimpleNamespace(title="POD fees", url="https://b.test/pod", snippet="Printify fees", evidence="")]
@@ -270,12 +270,12 @@ class StenosAndQrTests(unittest.TestCase):
 
     def test_a_private_warehouse_uses_only_the_local_model_and_keeps_its_idea_private(self):
         from unittest import mock
-        from forgemind import warehouses
+        from cove import warehouses
         with mock.patch.object(warehouses, "LOCAL_ONLY", {"stenos"}):
             self._private_warehouse()
 
     def _private_warehouse(self):
-        from forgemind.warehouses import LOCAL_ONLY, PRIVATE_NOTES, LocalBotBrain
+        from cove.warehouses import LOCAL_ONLY, PRIVATE_NOTES, LocalBotBrain
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / "logs" / "Web Studio").mkdir(parents=True)
@@ -309,8 +309,8 @@ class StenosAndQrTests(unittest.TestCase):
                 no_gpu.run_now("stenos")
 
     def test_both_qr_codes_every_time_and_the_pairing_key_is_reused(self):
-        from forgemind import qr_codes
-        from forgemind.phone_bridge import PhoneAccess
+        from cove import qr_codes
+        from cove.phone_bridge import PhoneAccess
         with tempfile.TemporaryDirectory() as folder:
             access = PhoneAccess(Path(folder) / "phone.json")
             base = "https://doxa-phone.example.workers.dev"
@@ -355,7 +355,7 @@ class IslandKnowledgeTests(unittest.TestCase):
     """2026-11-09: every island gets the reels' useful details; bots read them, dig deeper, and add what they find."""
 
     def test_bots_read_their_island_dig_deeper_and_write_back(self):
-        from forgemind.warehouses import BOT_SECTION, island_knowledge
+        from cove.warehouses import BOT_SECTION, island_knowledge
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             islands = root / "islands"

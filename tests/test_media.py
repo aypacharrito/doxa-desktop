@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from forgemind.media import MediaLibrary
+from cove.media import MediaLibrary
 
 
 class MediaLibraryTests(unittest.TestCase):
@@ -72,7 +72,7 @@ class MediaLibraryTests(unittest.TestCase):
                 if isinstance(audio, str):
                     raise TypeError("open() got an unexpected keyword argument 'metadata_errors'")
                 return iter([types.SimpleNamespace(start=0,end=1,text="Recovered locally")]), types.SimpleNamespace(language="en")
-        with patch("imageio_ffmpeg.get_ffmpeg_exe", return_value="ffmpeg.exe"), patch.dict(sys.modules, {"faster_whisper": types.SimpleNamespace(WhisperModel=FakeModel)}), patch("forgemind.media.subprocess.check_output", return_value=b'\0'*16) as decode:
+        with patch("imageio_ffmpeg.get_ffmpeg_exe", return_value="ffmpeg.exe"), patch.dict(sys.modules, {"faster_whisper": types.SimpleNamespace(WhisperModel=FakeModel)}), patch("cove.media.subprocess.check_output", return_value=b'\0'*16) as decode:
             result = self.library.transcribe(record["id"])
         self.assertIn("Recovered locally", result.read_text(encoding="utf-8"))
         self.assertEqual(len(calls), 2)
@@ -83,8 +83,8 @@ class MediaLibraryTests(unittest.TestCase):
         source.write_bytes(b"fake-image")
         record = self.library.add(source)
         completed = types.SimpleNamespace(returncode=0, stdout="Error: missing module", stderr="")
-        with patch("forgemind.media.shutil.which", return_value="tesseract.exe"), patch(
-            "forgemind.media.subprocess.run", return_value=completed
+        with patch("cove.media.shutil.which", return_value="tesseract.exe"), patch(
+            "cove.media.subprocess.run", return_value=completed
         ):
             self.library.ocr_image(record["id"])
         knowledge = self.library.knowledge_document(record["id"]).read_text(encoding="utf-8")

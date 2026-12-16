@@ -6,8 +6,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from forgemind.database import MemoryDB
-from forgemind.workspace_ui import open_memory
+from cove.database import MemoryDB
+from cove.workspace_ui import open_memory
 
 
 class MemoryBrowserTests(unittest.TestCase):
@@ -65,10 +65,10 @@ class MemoryBrowserTests(unittest.TestCase):
         browser = self.browser
         browser._filter("pinned")
         self.wait_for(lambda: len(browser.rows) == 1 and browser.rows[0]["kind"] == "pinned")
-        with patch("forgemind.workspace_ui.messagebox.askyesno", return_value=False):
+        with patch("cove.workspace_ui.messagebox.askyesno", return_value=False):
             browser.remove_selected()
         self.assertEqual(self.app.db.counts()["memories"], 1)
-        with patch("forgemind.workspace_ui.messagebox.askyesno", return_value=True):
+        with patch("cove.workspace_ui.messagebox.askyesno", return_value=True):
             browser.remove_selected()
         self.wait_for(lambda: "No pinned memories" in browser.status.get())
         self.assertEqual(self.app.db.counts()["documents"], 1)

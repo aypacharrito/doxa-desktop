@@ -1,7 +1,7 @@
 from types import SimpleNamespace
 from unittest.mock import Mock
 import unittest
-from forgemind.research_ui import pump_research
+from cove.research_ui import pump_research
 
 
 class BackgroundLearningTests(unittest.TestCase):

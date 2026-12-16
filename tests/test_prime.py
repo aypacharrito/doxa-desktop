@@ -5,8 +5,8 @@ import time
 import unittest
 from pathlib import Path
 
-from forgemind import embed_web
-from forgemind.team import MAX_RUNS_PER_DAY, RESEARCH_EVERY, WRITERS_EVERY, Prime, TeamRunner, TeamStore
+from cove import embed_web
+from cove.team import MAX_RUNS_PER_DAY, RESEARCH_EVERY, WRITERS_EVERY, Prime, TeamRunner, TeamStore
 
 
 class Clock:

@@ -3,7 +3,7 @@ import tkinter as tk
 import unittest
 from types import SimpleNamespace
 
-from forgemind import jarvis_ui
+from cove import jarvis_ui
 
 
 class Stub(tk.Tk):

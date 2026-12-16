@@ -6,7 +6,7 @@ import unittest
 from datetime import date, timedelta
 from pathlib import Path
 
-from forgemind import trading_arena as ta
+from cove import trading_arena as ta
 
 
 def series(prices, start=date(2026, 1, 1)):

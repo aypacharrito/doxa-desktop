@@ -10,7 +10,7 @@ itself change the model's neural weights.
 ## What 7B and Q4 mean
 
 `7B` means approximately seven billion learned parameters. It describes model size, not a version number and
-not the size of ForgeMind's Python application. `Q4` means the weights were compressed to roughly four bits
+not the size of Cove's Python application. `Q4` means the weights were compressed to roughly four bits
 per parameter for efficient inference. Quantization is why a 7B GGUF can be around five gigabytes rather than
 requiring the much larger memory used by full-precision training weights.
 
@@ -33,7 +33,7 @@ low-bit base model to reduce memory use. On a laptop RTX 4070 with about 8 GB of
 accumulation, and gradient checkpointing. It will be much slower and more memory-demanding than ordinary
 inference.
 
-The GGUF file used by ForgeMind is optimized for inference. Most common QLoRA training stacks require the
+The GGUF file used by Cove is optimized for inference. Most common QLoRA training stacks require the
 original model checkpoint and tokenizer in a trainable format such as Transformers/safetensors. A training
 adapter must also match its exact base model.
 

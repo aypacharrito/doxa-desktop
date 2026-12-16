@@ -1,6 +1,6 @@
 # Real computer tasks and owner override
 
-ForgeMind version 1.4 includes Computer tasks, a local screen/action/check controller.
+Cove version 1.4 includes Computer tasks, a local screen/action/check controller.
 It is different from Chrome Remote Desktop, which lets the owner use the laptop remotely.
 
 Open Computer tasks, download vision once, and describe one concrete outcome in the task box.
@@ -14,7 +14,7 @@ Ctrl+Alt+F12 stop; Pause/Resume and STOP buttons remain visible.
 After takeover it re-observes before acting. Login/permission/resource failures may require the owner.
 
 Outcomes and local audit paths are indexed as knowledge. The latest screen image and action log live
-under the owner's local ForgeMind computer directory. Actual outcomes, not generated descriptions,
+under the owner's local Cove computer directory. Actual outcomes, not generated descriptions,
 are evidence of completion. The local-model final visual verifier can still make mistakes.
 
 Computer tasks do not change neural model weights. Background Growth Lab continues separate

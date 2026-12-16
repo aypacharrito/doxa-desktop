@@ -1,8 +1,8 @@
 import tempfile
 import unittest
 from pathlib import Path
-from forgemind.workspace import RunJournal, personal_context, clean_routines
-from forgemind.config import Settings
+from cove.workspace import RunJournal, personal_context, clean_routines
+from cove.config import Settings
 
 class WorkspaceTests(unittest.TestCase):
     def test_measured_run_and_restart(self):

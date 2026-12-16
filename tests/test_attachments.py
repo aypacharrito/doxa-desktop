@@ -10,12 +10,12 @@ from types import SimpleNamespace
 
 from PIL import Image
 
-from forgemind import attachments
-from forgemind.agent import DoxaTools, needs_tools
-from forgemind.claude_brain import ClaudeBrain
-from forgemind.cloud_brain import CloudBudget
-from forgemind.phone_bridge import PhoneError
-from forgemind.phone_delegate import AppPhoneDelegate
+from cove import attachments
+from cove.agent import DoxaTools, needs_tools
+from cove.claude_brain import ClaudeBrain
+from cove.cloud_brain import CloudBudget
+from cove.phone_bridge import PhoneError
+from cove.phone_delegate import AppPhoneDelegate
 from test_agent import FakeClient, text_event, turn
 
 
@@ -116,7 +116,7 @@ class LaptopPaperclipTests(unittest.TestCase):
 class RobotArtTests(unittest.TestCase):
     def test_art_is_made_only_for_islands_without_a_picture_and_counted_in_the_budget(self):
         import threading
-        from forgemind import hq_art
+        from cove import hq_art
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / "stores.png").write_bytes(b"x")              # already has a picture
@@ -154,7 +154,7 @@ class RobotArtTests(unittest.TestCase):
             self.assertIn("Every island already has its robot portrait", maker.start())
 
     def test_no_openai_means_a_plain_message(self):
-        from forgemind import hq_art
+        from cove import hq_art
         with tempfile.TemporaryDirectory() as folder:
             def missing_key():
                 raise ValueError("Connect ChatGPT (OpenAI) in Settings → AI brains first.")
@@ -167,7 +167,7 @@ class RobotArtTests(unittest.TestCase):
 class RobotArtErrorTests(unittest.TestCase):
     def test_the_real_reason_is_shown_and_a_model_problem_tries_the_next_model(self):
         import threading
-        from forgemind import hq_art
+        from cove import hq_art
         with tempfile.TemporaryDirectory() as folder:
             png = base64.b64encode(b"\x89PNG fake").decode()
             calls, done = [], threading.Event()
@@ -197,7 +197,7 @@ class RobotArtErrorTests(unittest.TestCase):
 
     def test_a_billing_problem_stops_at_once_with_openais_words(self):
         import threading
-        from forgemind import hq_art
+        from cove import hq_art
         with tempfile.TemporaryDirectory() as folder:
             done, calls = threading.Event(), []
 
@@ -224,7 +224,7 @@ class RobotArtErrorTests(unittest.TestCase):
 class FigureArtTests(unittest.TestCase):
     def test_3d_figures_start_once_by_themselves_after_the_portraits_with_transparent_backgrounds(self):
         import threading
-        from forgemind import hq_art
+        from cove import hq_art
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             png = base64.b64encode(b"\x89PNG fake").decode()

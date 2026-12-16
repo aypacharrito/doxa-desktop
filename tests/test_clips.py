@@ -6,9 +6,9 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
-from forgemind.clips import ClipStudio, captions, timestamp
-from forgemind.media import MediaLibrary
-from forgemind.youtube import YouTubePublisher
+from cove.clips import ClipStudio, captions, timestamp
+from cove.media import MediaLibrary
+from cove.youtube import YouTubePublisher
 
 
 class ClipTests(unittest.TestCase):

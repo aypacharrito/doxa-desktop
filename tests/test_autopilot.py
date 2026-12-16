@@ -6,9 +6,9 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from types import SimpleNamespace
 from unittest.mock import Mock,patch
-from forgemind.autopilot import Autopilot
-from forgemind.task_queue import TaskQueue
-from forgemind.cloud_brain import CloudBudget,CloudBrain
+from cove.autopilot import Autopilot
+from cove.task_queue import TaskQueue
+from cove.cloud_brain import CloudBudget,CloudBrain
 
 
 class AutopilotTests(unittest.TestCase):
@@ -49,7 +49,7 @@ class AutopilotTests(unittest.TestCase):
         (self.root/'openai-key.dpapi').write_bytes(b'fake-encrypted')
         response=Mock(ok=True);response.json.return_value={'status':'completed','usage':{'input_tokens':100,'output_tokens':50},'output':[{'type':'message','content':[{'type':'output_text','text':'Draft'}]}]}
         transport=Mock(return_value=response);brain=CloudBrain(self.root,transport)
-        with patch('forgemind.cloud_brain.windows_key',return_value=b'sk-test-secret'):
+        with patch('cove.cloud_brain.windows_key',return_value=b'sk-test-secret'):
             self.assertEqual(list(brain.stream(['private-history'],'selected text',None,['private-memory'],['private-web'])),['Draft'])
         body=transport.call_args.kwargs['json']
         self.assertEqual(body['input'],'selected text');self.assertFalse(body['store'])

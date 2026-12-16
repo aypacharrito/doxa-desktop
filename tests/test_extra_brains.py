@@ -7,10 +7,10 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from forgemind.brain import Brain
-from forgemind.cloud_brain import CloudBudget
-from forgemind.extra_brains import GeminiBrain, KimiBrain, OpenCodeGoBrain, choose_model
-from forgemind.team import TeamRunner, TeamStore, staff_for
+from cove.brain import Brain
+from cove.cloud_brain import CloudBudget
+from cove.extra_brains import GeminiBrain, KimiBrain, OpenCodeGoBrain, choose_model
+from cove.team import TeamRunner, TeamStore, staff_for
 
 GEMINI_KEY = "AIza" + "x" * 35
 KIMI_KEY = "sk-" + "k" * 40
@@ -186,7 +186,7 @@ class RoutingTests(unittest.TestCase):
         kimi.chat_stream = lambda system, messages, **kw: (seen.append(system), iter(["k"]))[1]
         brain = self.brain(kimi=kimi)
         settings = SimpleNamespace(brain_mode="auto", cloud_preference="claude", display_name="", personal_brief="")
-        with mock.patch("forgemind.knowledge.core_rules", return_value="1. Distribution beats product."):
+        with mock.patch("cove.knowledge.core_rules", return_value="1. Distribution beats product."):
             list(brain.stream([], "kimi: write marketing hooks for my song", settings, [], []))
             list(brain.stream([], "kimi: hi", settings, [], []))
         self.assertIn("Distribution beats product", seen[0])

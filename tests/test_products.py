@@ -7,10 +7,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from forgemind import products
-from forgemind.config import Settings
-from forgemind.phone_delegate import AppPhoneDelegate
-from forgemind.web import SearchResult
+from cove import products
+from cove.config import Settings
+from cove.phone_delegate import AppPhoneDelegate
+from cove.web import SearchResult
 
 TODAY = datetime(2026, 11, 5, 9, 0)
 
@@ -211,14 +211,14 @@ class HuntTests(unittest.TestCase):
 
 class RoutingTests(unittest.TestCase):
     def test_desktop_starts_a_hunt(self):
-        from app import ForgeMindApp
+        from app import CoveApp
         started, text = [], "find me winning products for pets"
         fake = SimpleNamespace(_voice_dispatch=False, _voice_turn=False, busy=False,
                                input=SimpleNamespace(get=lambda *a: text, delete=lambda *a: None),
                                db=SimpleNamespace(recent_messages=lambda n: [], add_message=lambda *a: None),
                                start_product_hunt=lambda t, niche: started.append(niche))
         with mock.patch("app.parse_command", return_value=None):
-            ForgeMindApp.send(fake)
+            CoveApp.send(fake)
         self.assertEqual(started, ["pets"])
 
     def test_phone_starts_the_hunt_on_the_pc(self):

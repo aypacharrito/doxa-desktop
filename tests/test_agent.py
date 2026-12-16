@@ -6,12 +6,12 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from forgemind import agent
-from forgemind.agent import DoxaTools, needs_tools
-from forgemind.brain import Brain
-from forgemind.claude_brain import ClaudeBrain, usage_of
-from forgemind.cloud_brain import CloudBudget
-from forgemind.config import Settings
+from cove import agent
+from cove.agent import DoxaTools, needs_tools
+from cove.brain import Brain
+from cove.claude_brain import ClaudeBrain, usage_of
+from cove.cloud_brain import CloudBudget
+from cove.config import Settings
 
 
 def usage(searches=0):
@@ -165,10 +165,10 @@ class DoxaToolsTests(unittest.TestCase):
             self.tools.execute("open_doxa_tool", {"tool": "Registry editor"})
 
     def test_every_listed_panel_exists_on_the_app(self):
-        from app import ForgeMindApp
+        from app import CoveApp
         for name, method in agent.PANELS.items():
             if method:
-                self.assertTrue(hasattr(ForgeMindApp, method), name)
+                self.assertTrue(hasattr(CoveApp, method), name)
 
     def test_unknown_tool_and_bad_input(self):
         with self.assertRaises(ValueError):

@@ -10,10 +10,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from forgemind import code_mode
-from forgemind.code_mode import CodeRunner, code_request
-from forgemind.phone_bridge import PhoneAccess, PhoneServer
-from forgemind.phone_delegate import AppPhoneDelegate
+from cove import code_mode
+from cove.code_mode import CodeRunner, code_request
+from cove.phone_bridge import PhoneAccess, PhoneServer
+from cove.phone_delegate import AppPhoneDelegate
 from test_code_mode import CLAUDE_LINES, CODEX_LINES, FakeProcess
 from test_phone_access import FakeDelegate
 
@@ -82,7 +82,7 @@ class SessionTests(unittest.TestCase):
         self.assertNotIn("resume", self.calls[2][0])
 
     def test_claude_plan_is_used_when_signed_in(self):
-        from forgemind.cloud_brain import CloudBudget
+        from cove.cloud_brain import CloudBudget
         budget = CloudBudget(self.root / "c.sqlite3", 2000)
         init = json.dumps({"type": "system", "subtype": "init", "session_id": "sess-9"})
         runner = self.runner([[init] + CLAUDE_LINES[1:], CLAUDE_LINES], signed_in=True, budget=budget)
@@ -167,7 +167,7 @@ class DelegateTests(unittest.TestCase):
         delegate = AppPhoneDelegate(app)
         self.assertEqual(delegate.code_start("fix it", "codex", fresh=True)["note"], "Code mode started with Codex")
         self.assertEqual(calls[0], ("fix it", "codex", False, "YOU · PHONE"))
-        from forgemind.phone_bridge import PhoneError
+        from cove.phone_bridge import PhoneError
         with self.assertRaises(PhoneError):
             delegate.code_start("bad")
         with self.assertRaises(PhoneError):

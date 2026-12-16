@@ -12,61 +12,61 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog, ttk
 from tkinter.scrolledtext import ScrolledText
 
-from forgemind import jarvis_ui, learning
-from forgemind import workspace_ui
-from forgemind.workspace import RunJournal
-from forgemind.task_queue import TaskQueue
-from forgemind.autopilot import Autopilot
-from forgemind.autopilot_ui import open_autopilot
-from forgemind.cloud_brain import CloudBrain, CloudBudget
-from forgemind.extra_brains import GeminiBrain, KimiBrain, OpenCodeGoBrain
-from forgemind.agent import DoxaTools
-from forgemind.claude_brain import ClaudeBrain
-from forgemind.brain import Brain
-from forgemind.business_connections import BusinessConnections, business_reply
-from forgemind.task_ui import open_tasks
-from forgemind.voice import LocalVoice
-from forgemind.local_tools import clock_reply
-from forgemind.quick_actions import APPS, parse_command, launch_app, local_brief
+from cove import jarvis_ui, learning
+from cove import workspace_ui
+from cove.workspace import RunJournal
+from cove.task_queue import TaskQueue
+from cove.autopilot import Autopilot
+from cove.autopilot_ui import open_autopilot
+from cove.cloud_brain import CloudBrain, CloudBudget
+from cove.extra_brains import GeminiBrain, KimiBrain, OpenCodeGoBrain
+from cove.agent import DoxaTools
+from cove.claude_brain import ClaudeBrain
+from cove.brain import Brain
+from cove.business_connections import BusinessConnections, business_reply
+from cove.task_ui import open_tasks
+from cove.voice import LocalVoice
+from cove.local_tools import clock_reply
+from cove.quick_actions import APPS, parse_command, launch_app, local_brief
 
-from forgemind.adaptive import evolution_goal_from_chat, learning_items, should_search_web
-from forgemind.connections import connect_github_repository
-from forgemind.clips import ClipStudio
-from forgemind.creator_ui import open_creator_panel, open_remote_panel, pump_uploads
-from forgemind.computer_ui import open_computer_panel
-from forgemind.browser_ui import open_browser_panel
-from forgemind.browser_intent import browser_task_from_chat
-from forgemind.calendar_connector import GoogleCalendar
-from forgemind.calendar_intent import calendar_query_day, is_calendar_request
-from forgemind import code_mode, code_mode_ui, products, products_ui, reels, skills, sites_ui, tickets, tickets_ui
-from forgemind.code_mode import CodeRunner
-from forgemind.screen_agent import ScreenJob
-from forgemind.team import TeamRunner, TeamStore
-from forgemind import knowledge
-from forgemind.plugins import PluginStore
-from forgemind import plugins_ui
-from forgemind.calendar_ui import answer_day, calendar_now, offer_event, open_calendar_panel
-from forgemind import pacifica, pacifica_ui
-from forgemind.browser_agent import BrowserSession, OwnerFacts, make_planner
-from forgemind.browser_control import BrowserController
-from forgemind.phone_bridge import PhoneAccess, PhoneServer, PushNotifier, Tunnel, tunnel_token_get
-from forgemind.phone_delegate import AppPhoneDelegate
-from forgemind.phone_ui import open_phone_panel
-from forgemind.computer import prepare_desktop_dpi
-from forgemind.config import DEFAULT_MODEL_NAME, DEFAULT_MODEL_URL, Settings, app_data_dir
-from forgemind.database import MemoryDB
-from forgemind.engine import LocalEngine
-from forgemind.providers import LlamaCppProvider, LocalInference, ModelUsage
-from forgemind.growth import GrowthStore
-from forgemind.growth_ui import open_growth_panel
-from forgemind.indexer import chunk_text, index_files, index_folder
-from forgemind.media import MediaLibrary
-from forgemind.project_workspace import ProjectWorkspace
-from forgemind.research_lab import ResearchLab
-from forgemind.research_ui import open_research_panel, pump_research
-from forgemind.self_evolve import EvolutionResult, SelfEvolver
-from forgemind.training import TrainingLab
-from forgemind.web import SearchResult, extract_urls, fetch_urls, research_web
+from cove.adaptive import evolution_goal_from_chat, learning_items, should_search_web
+from cove.connections import connect_github_repository
+from cove.clips import ClipStudio
+from cove.creator_ui import open_creator_panel, open_remote_panel, pump_uploads
+from cove.computer_ui import open_computer_panel
+from cove.browser_ui import open_browser_panel
+from cove.browser_intent import browser_task_from_chat
+from cove.calendar_connector import GoogleCalendar
+from cove.calendar_intent import calendar_query_day, is_calendar_request
+from cove import code_mode, code_mode_ui, products, products_ui, reels, skills, sites_ui, tickets, tickets_ui
+from cove.code_mode import CodeRunner
+from cove.screen_agent import ScreenJob
+from cove.team import TeamRunner, TeamStore
+from cove import knowledge
+from cove.plugins import PluginStore
+from cove import plugins_ui
+from cove.calendar_ui import answer_day, calendar_now, offer_event, open_calendar_panel
+from cove import pacifica, pacifica_ui
+from cove.browser_agent import BrowserSession, OwnerFacts, make_planner
+from cove.browser_control import BrowserController
+from cove.phone_bridge import PhoneAccess, PhoneServer, PushNotifier, Tunnel, tunnel_token_get
+from cove.phone_delegate import AppPhoneDelegate
+from cove.phone_ui import open_phone_panel
+from cove.computer import prepare_desktop_dpi
+from cove.config import DEFAULT_MODEL_NAME, DEFAULT_MODEL_URL, Settings, app_data_dir
+from cove.database import MemoryDB
+from cove.engine import LocalEngine
+from cove.providers import LlamaCppProvider, LocalInference, ModelUsage
+from cove.growth import GrowthStore
+from cove.growth_ui import open_growth_panel
+from cove.indexer import chunk_text, index_files, index_folder
+from cove.media import MediaLibrary
+from cove.project_workspace import ProjectWorkspace
+from cove.research_lab import ResearchLab
+from cove.research_ui import open_research_panel, pump_research
+from cove.self_evolve import EvolutionResult, SelfEvolver
+from cove.training import TrainingLab
+from cove.web import SearchResult, extract_urls, fetch_urls, research_web
 
 
 BG = jarvis_ui.BG
@@ -79,7 +79,7 @@ BLUE = jarvis_ui.GOLD
 ERROR = jarvis_ui.ERROR
 
 
-class ForgeMindApp(tk.Tk):
+class CoveApp(tk.Tk):
     def __init__(self) -> None:
         prepare_desktop_dpi()
         super().__init__()
@@ -118,31 +118,31 @@ class ForgeMindApp(tk.Tk):
                                     on_done=lambda job: self.events.put(("ui", lambda: self._post_screen(job))),
                                     protected_rect=self._doxa_rect)
         self.team = TeamStore(app_data_dir() / "team.json")
-        from forgemind.opportunity_desk import OpportunityDesk
+        from cove.opportunity_desk import OpportunityDesk
         self.opportunity_desk = OpportunityDesk(app_data_dir())
         self.team_runner = TeamRunner(
             self.team, brain_for=self._team_brain, notify=lambda text: self.events.put(("status", text[:160])),
             on_change=lambda: self.events.put(("ui", lambda: getattr(self, "team_refresh", lambda: None)())),
             knowledge_add=lambda title, lesson, tags, source: knowledge.add(title, lesson, tags, source),
             rules=knowledge.core_rules, choices=lambda: self.settings_data.team_models)
-        from forgemind.team import Prime, PRIME_EVERY
+        from cove.team import Prime, PRIME_EVERY
         self.prime = Prime(self.team, self.team_runner, enabled=lambda: self.settings_data.team_autopilot,
                            notify=lambda text: self.events.put(("status", text[:160])))
         self._prime_every = PRIME_EVERY
         # Research Lab: researches upgrades to Doxa itself; each becomes a Code mode prompt that waits for the owner's OK.
-        from forgemind.upgrades import UpgradeLab, UpgradeStore
+        from cove.upgrades import UpgradeLab, UpgradeStore
         self.upgrades = UpgradeLab(
             UpgradeStore(app_data_dir() / "upgrades.json"), brains=self._team_brain,
             build=lambda task: self.brain.tools.execute("build_doxa_capability", {"task": task}),
             notify=lambda text: self.events.put(("status", text[:160])),
             auto=lambda: self.settings_data.doxa_approves_upgrades, can_build=self._code_free)
-        # Warehouses: one free research bot per money line, taking turns all day (forgemind/warehouses.py).
-        from forgemind.warehouses import WarehouseBots
+        # Warehouses: one free research bot per money line, taking turns all day (cove/warehouses.py).
+        from cove.warehouses import WarehouseBots
         self.warehouses = WarehouseBots(app_data_dir() / "warehouses.json", brains=self._free_brains,
                                         propose=self.upgrades.store.add)
-        # A chat box on every HQ island: ask anything, queue research for its bot, or queue a build (forgemind/island_chat.py)
-        from forgemind.island_chat import IslandChat
-        from forgemind.hq_data import ISLANDS as _HQ_ISLANDS, island_context
+        # A chat box on every HQ island: ask anything, queue research for its bot, or queue a build (cove/island_chat.py)
+        from cove.island_chat import IslandChat
+        from cove.hq_data import ISLANDS as _HQ_ISLANDS, island_context
         self.island_chat = IslandChat(
             app_data_dir() / "island-chats.json", brain_for=self._island_brain,
             islands={"prime": ("Command", "Doxa", "Runs everything and sends every AI to work."),
@@ -151,15 +151,15 @@ class ForgeMindApp(tk.Tk):
             queue_research=lambda key, question: self.warehouses.ask(key, question),
             queue_build=lambda key, title, prompt: self.upgrades.queue_david(title, prompt, island=key,
                                                                               source="the owner (island chat)"))
-        # Doxa's own "Vercel": publish Doxa Sites to Cloudflare's free hosting (forgemind/publish.py)
-        from forgemind.publish import Publisher
+        # Doxa's own "Vercel": publish Doxa Sites to Cloudflare's free hosting (cove/publish.py)
+        from cove.publish import Publisher
         self.publisher = Publisher()
-        # HQ robot art drawn by ChatGPT's image model when the owner presses "Make robot art" (forgemind/hq_art.py)
-        from forgemind.hq_art import ArtMaker
+        # HQ robot art drawn by ChatGPT's image model when the owner presses "Make robot art" (cove/hq_art.py)
+        from cove.hq_art import ArtMaker
         self.hq_art = ArtMaker(self._openai_key, self.cloud.budget, self.team.art_dir,
                                notify=lambda text: self.events.put(("status", text[:160])))
-        # Trading arena: paper bots that die if they don't make money (forgemind/trading_arena.py). Paper only.
-        from forgemind.trading_arena import TradingArena
+        # Trading arena: paper bots that die if they don't make money (cove/trading_arena.py). Paper only.
+        from cove.trading_arena import TradingArena
         self.arena = TradingArena(app_data_dir() / "trading-arena.json",
                                   notify=lambda text: self.events.put(("status", text[:160])))
         self._bots_running = False
@@ -200,7 +200,7 @@ class ForgeMindApp(tk.Tk):
         self.events: queue.Queue[tuple] = queue.Queue()
         self.voice = LocalVoice(self.events.put)
         self.voice.followup = bool(self.settings_data.voice_conversation)
-        from forgemind.cloud_voice import CloudVoice
+        from cove.cloud_voice import CloudVoice
         self.cloud_voice = CloudVoice(self.cloud)
         self.cloud_voice.enabled = bool(self.settings_data.cloud_voice)
         # Natural voice + accurate hearing through OpenAI; the Windows voice / local transcript when unavailable.
@@ -214,7 +214,7 @@ class ForgeMindApp(tk.Tk):
             lambda: BrowserSession(browser_root / "browser-profile"),
             lambda: make_planner(self.brain, self.settings_data, self.engine),  # Claude/OpenAI if connected
             facts=OwnerFacts(browser_root / "owner-facts.json"),
-            search=lambda query: __import__("forgemind.web", fromlist=["search_web"]).search_web(query, max_results=5),
+            search=lambda query: __import__("cove.web", fromlist=["search_web"]).search_web(query, max_results=5),
             root=browser_root / "runs",
             on_finish=self._browser_finished,
             on_request=self._browser_needs_owner)
@@ -641,11 +641,11 @@ class ForgeMindApp(tk.Tk):
         return plugins_ui.open_plugins(self)
 
     def show_login_vault(self):
-        from forgemind.login_vault_ui import open_vault
+        from cove.login_vault_ui import open_vault
         return open_vault(self)
 
     def show_team_hq(self):
-        from forgemind.hq_window import open_hq_window
+        from cove.hq_window import open_hq_window
         try:
             self.team.ensure_art_folder()  # Documents\Doxa Team\characters + the Higgsfield prompts
         except OSError:
@@ -697,8 +697,8 @@ class ForgeMindApp(tk.Tk):
         return f"http://127.0.0.1:{self.phone_access.port}/hq.html#k={self._hq_key}"
 
     def embed_hq(self, host, on_state):
-        """Doxa HQ inside the Team tab (forgemind/embed_web.py); started once per run."""
-        from forgemind.embed_web import EmbeddedPage, profile_dir
+        """Doxa HQ inside the Team tab (cove/embed_web.py); started once per run."""
+        from cove.embed_web import EmbeddedPage, profile_dir
         page = getattr(self, "_hq_page", None)
         if page is not None and (page.embedded or page.process is not None):
             return page
@@ -733,7 +733,7 @@ class ForgeMindApp(tk.Tk):
         try:
             self.prime.tick()
             self.opportunity_desk.tick(self)
-            from forgemind.self_build import maybe_build
+            from cove.self_build import maybe_build
             threading.Thread(target=lambda: maybe_build(self), daemon=True, name='doxa-capability-check').start()
             if self.settings_data.team_autopilot and self.upgrades.due() and self._team_brain():
                 self.upgrades.start()  # once a week: fresh upgrade ideas wait in the Research Lab for approval
@@ -762,7 +762,7 @@ class ForgeMindApp(tk.Tk):
 
     def _island_brain(self, private: bool = False):
         """Island chats: the strongest connected cloud brain (Claude first); "private:" messages only the local model."""
-        from forgemind.warehouses import LocalBotBrain
+        from cove.warehouses import LocalBotBrain
         if private:
             return LocalBotBrain(self.engine) if self.engine.loaded else None
         clouds = self.brain.clouds(self.settings_data)
@@ -776,7 +776,7 @@ class ForgeMindApp(tk.Tk):
         GitHub's free models were retired by GitHub on 2026-07-30."""
         brains = {name: brain for name, brain in (("opencode", self.opencode), ("gemini", self.gemini)) if brain.loaded}
         if self.engine.loaded:
-            from forgemind.warehouses import LocalBotBrain
+            from cove.warehouses import LocalBotBrain
             brains["local"] = LocalBotBrain(self.engine)
         return brains
 
@@ -828,8 +828,8 @@ class ForgeMindApp(tk.Tk):
             self.events.put(("ui", lambda: getattr(self, "team_refresh", lambda: None)()))
 
     def show_qr_codes(self, source="YOU"):
-        """Both QR codes, every time: download the app + pair Doxa with the phone (forgemind/qr_codes.py)."""
-        from forgemind.qr_codes import make_both
+        """Both QR codes, every time: download the app + pair Doxa with the phone (cove/qr_codes.py)."""
+        from cove.qr_codes import make_both
         try:
             base = (self.phone_access.data.get("public_url", "") if self.phone_access.data.get("use_named_tunnel")
                     else getattr(self.phone_tunnel, "url", "") or "")
@@ -857,7 +857,7 @@ class ForgeMindApp(tk.Tk):
         return both
 
     def _openai_key(self) -> str:
-        from forgemind.windows_credentials import windows_key
+        from cove.windows_credentials import windows_key
         path = app_data_dir() / "openai-key.dpapi"
         if not path.is_file():
             raise ValueError("Connect ChatGPT (OpenAI) in Settings → AI brains first.")
@@ -887,7 +887,7 @@ class ForgeMindApp(tk.Tk):
             return None
 
     def start_screen_task(self, task: str, source: str = "YOU", post: bool = True) -> str:
-        """Claude uses the laptop's mouse and keyboard for `task` (forgemind/screen_agent.py)."""
+        """Claude uses the laptop's mouse and keyboard for `task` (cove/screen_agent.py)."""
         try:
             self.screen_job.start(task)
             note = ("Working on your laptop screen now. I'll post what happened here. Moving the mouse or typing "
@@ -1020,7 +1020,7 @@ class ForgeMindApp(tk.Tk):
         return sites_ui.open_builder(self, name)
 
     def show_experiments(self):
-        from forgemind.experiments import open_studio
+        from cove.experiments import open_studio
         return open_studio(self)
 
     def show_brief(self):
@@ -1068,7 +1068,7 @@ class ForgeMindApp(tk.Tk):
 
     def toggle_dictation(self):
         """The chat box mic: click, talk, click again; the words land in the type box (nothing is sent)."""
-        from forgemind.dictation import Dictation
+        from cove.dictation import Dictation
         if getattr(self, "dictation", None) is None:
             def put_text(text):
                 def apply():
@@ -1129,7 +1129,7 @@ class ForgeMindApp(tk.Tk):
         self.voice.interrupt()  # stop talking, keep listening for "Doxa" (the mic button turns listening off)
 
     def show_voice_check(self):
-        from forgemind.voice_ui import open_voice_check
+        from cove.voice_ui import open_voice_check
         return open_voice_check(self)
 
     def _voice_event(self, event):
@@ -1245,7 +1245,7 @@ class ForgeMindApp(tk.Tk):
 
     def download_model(self) -> None:
         if self.busy: return
-        from forgemind.model_library import obtain, NAME
+        from cove.model_library import obtain, NAME
         target=app_data_dir()/'models'/NAME
         if not target.exists() and not messagebox.askyesno('Recommended local brain','Download Qwen3.5 9B Q4_K_M (5.68 GB)? It runs on your device after download. Your current model is preserved.'):
             return
@@ -1439,7 +1439,7 @@ class ForgeMindApp(tk.Tk):
                 title="Export reviewed training data",
                 defaultextension=".jsonl",
                 filetypes=[("JSON Lines", "*.jsonl")],
-                initialfile="forgemind-reviewed-training.jsonl",
+                initialfile="cove-reviewed-training.jsonl",
                 parent=window,
             )
             if target:
@@ -1857,7 +1857,7 @@ class ForgeMindApp(tk.Tk):
             )
             return
         try:
-            target = self.db.backup_to(Path(self.settings_data.backup_folder) / "ForgeMindBackups")
+            target = self.db.backup_to(Path(self.settings_data.backup_folder) / "CoveBackups")
             self._set_status(f"Backed up: {target.name}")
         except Exception as exc:
             self._set_status(f"Backup failed: {exc}", error=True)
@@ -1936,7 +1936,7 @@ class ForgeMindApp(tk.Tk):
                 self._voice_turn = False
                 self.refresh_all()
             return
-        from forgemind.qr_codes import qr_request
+        from cove.qr_codes import qr_request
         if qr_request(text):
             # "QR codes" / "pair my phone" / "download the app": BOTH codes every time, no model call.
             self.input.delete("1.0", "end")
@@ -2267,7 +2267,7 @@ class ForgeMindApp(tk.Tk):
             self.lane_pill.configure(text=jarvis_ui.lane_text(self, self.mode))
 
     def show_brains(self):
-        from forgemind.brain_ui import open_brains
+        from cove.brain_ui import open_brains
         return open_brains(self)
 
     def _touch_activity(self) -> None:
@@ -2612,11 +2612,11 @@ class ForgeMindApp(tk.Tk):
             return
         if self.settings_data.backup_folder:
             try:
-                self.db.backup_to(Path(self.settings_data.backup_folder) / "ForgeMindBackups")
+                self.db.backup_to(Path(self.settings_data.backup_folder) / "CoveBackups")
             except Exception:
                 pass
         self.destroy()
 
 
 if __name__ == "__main__":
-    ForgeMindApp().mainloop()
+    CoveApp().mainloop()

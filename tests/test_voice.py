@@ -1,9 +1,9 @@
 import json
 import threading
 import unittest
-from forgemind.voice import WakeRouter, spoken_text
-from forgemind.engine import LocalEngine
-from forgemind.config import Settings
+from cove.voice import WakeRouter, spoken_text
+from cove.engine import LocalEngine
+from cove.config import Settings
 
 
 class VoiceTests(unittest.TestCase):
@@ -65,7 +65,7 @@ if __name__=='__main__': unittest.main()
 
 class DoxaWakeTests(unittest.TestCase):
     def test_doxa_is_the_wake_word(self):
-        from forgemind.voice import WakeRouter
+        from cove.voice import WakeRouter
         router = WakeRouter()
         self.assertEqual(router.accept('Hey Doxa, what time is it?'), ('command', 'what time is it?'))
         self.assertEqual(router.accept('Doxa'), ('wake', ''))

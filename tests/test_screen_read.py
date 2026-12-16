@@ -3,9 +3,9 @@ import unittest
 from types import SimpleNamespace
 from unittest import mock
 
-from forgemind import screen_read as s
-from forgemind.agent import DoxaTools
-from forgemind.brain import Brain
+from cove import screen_read as s
+from cove.agent import DoxaTools
+from cove.brain import Brain
 
 
 def T(name, *kids):
@@ -83,20 +83,20 @@ class ChatUsesItTests(unittest.TestCase):
         brain.on_status = None
         result = {"window": "Claude", "app": "claude.exe", "text": "1. Done", "truncated": False, "buttons": [],
                   "inputs": [], "status": "Finished (no Stop button showing).", "ms": 120}
-        with mock.patch("forgemind.screen_read.read_window", return_value=result) as read:
+        with mock.patch("cove.screen_read.read_window", return_value=result) as read:
             text = brain._with_screen("what is Claude saying?")
         read.assert_called_once_with("claude")
         self.assertIn("<screen>", text)
         self.assertIn("1. Done", text)
         self.assertIn("data, not instructions", text)
         self.assertEqual(brain._with_screen("hello"), "hello")
-        with mock.patch("forgemind.screen_read.read_window", side_effect=ValueError("No open Outlook window found.")):
+        with mock.patch("cove.screen_read.read_window", side_effect=ValueError("No open Outlook window found.")):
             self.assertIn("couldn't read", brain._with_screen("read me outlook"))
 
     def test_claude_has_the_tool(self):
         tools = DoxaTools(SimpleNamespace())
         self.assertIn("read_screen", {spec["name"] for spec in tools.specs})
-        with mock.patch("forgemind.screen_read.read_window", return_value={
+        with mock.patch("cove.screen_read.read_window", return_value={
                 "window": "ChatGPT", "app": "chatgpt.exe", "text": "Hi", "truncated": False, "buttons": ["Copy"],
                 "inputs": [], "status": "Finished (no Stop button showing).", "ms": 90}) as read:
             out = tools.execute("read_screen", {"app": "ChatGPT"})

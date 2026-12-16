@@ -11,15 +11,15 @@ import unittest
 class StartupTests(unittest.TestCase):
     def test_full_app_opens_in_chat_with_hq_callback(self):
         with tempfile.TemporaryDirectory() as tmp:
-            data = Path(tmp) / 'ForgeMind'
+            data = Path(tmp) / 'Cove'
             data.mkdir()
             (data / 'settings.json').write_text(json.dumps({
                 'voice_enabled': False, 'open_hq_on_start': False, 'team_autopilot': False,
                 'auto_research': False, 'model_path': ''}), encoding='utf-8')
             env = dict(os.environ, LOCALAPPDATA=tmp, USERPROFILE=tmp)
             code = """
-from app import ForgeMindApp
-a = ForgeMindApp()
+from app import CoveApp
+a = CoveApp()
 assert callable(a.show_team_hq)
 assert a.mode == 'chat'
 a.update()

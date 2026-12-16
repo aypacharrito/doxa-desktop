@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from forgemind.project_workspace import ProjectWorkspace
+from cove.project_workspace import ProjectWorkspace
 
 
 class ProjectWorkspaceTests(unittest.TestCase):

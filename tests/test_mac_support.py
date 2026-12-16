@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from forgemind import config, windows_credentials
+from cove import config, windows_credentials
 
 
 class FakeKeyring(types.ModuleType):

@@ -8,10 +8,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from forgemind import hq_data
-from forgemind.products import HuntStore
-from forgemind.team import TeamRunner, TeamStore
-from forgemind.upgrades import RESEARCH_EVERY, UpgradeLab, UpgradeStore
+from cove import hq_data
+from cove.products import HuntStore
+from cove.team import TeamRunner, TeamStore
+from cove.upgrades import RESEARCH_EVERY, UpgradeLab, UpgradeStore
 
 IDEAS = json.dumps([
     {"title": "Etsy listing writer", "island": "stores", "why": "Listings for each winner.", "sources": ["https://a.test", "ftp://x"],
@@ -114,7 +114,7 @@ class DepartmentTests(unittest.TestCase):
                                   settings_data=SimpleNamespace(pacifica_url="https://crm.example.com"), events=None)
             lessons = root / "lessons.md"
             lessons.write_text("### 2026-11-08 · `marketing` · Hooks first\nx\n### 2026-11-09 · `ai-tools` · Spread the work\n", "utf-8")
-            with mock.patch("forgemind.knowledge.LESSONS", lessons):
+            with mock.patch("cove.knowledge.LESSONS", lessons):
                 d = hq_data.departments(app)
             self.assertEqual({k for k, *_ in hq_data.ISLANDS}, set(d))
             self.assertEqual((d["stores"]["count"], d["stores"]["winners"]), (2, 1))

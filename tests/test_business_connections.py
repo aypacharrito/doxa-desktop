@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from datetime import datetime,timezone,timedelta
 from unittest.mock import patch,Mock
-from forgemind.business_connections import BusinessConnections,vyra_report,status_text
+from cove.business_connections import BusinessConnections,vyra_report,status_text
 
 class BusinessTests(unittest.TestCase):
     def test_stale_report_does_not_claim_connection(self):
@@ -17,7 +17,7 @@ class BusinessTests(unittest.TestCase):
     def test_health_is_not_workspace_access(self):
         with tempfile.TemporaryDirectory() as folder:
             response=Mock();response.json.return_value={'ready':True,'checks':{},'background':{'lastRunAt':None}}
-            with patch('forgemind.business_connections.requests.get',return_value=response) as get,patch('forgemind.business_connections.vyra_report',return_value={'connected':False}):
+            with patch('cove.business_connections.requests.get',return_value=response) as get,patch('cove.business_connections.vyra_report',return_value={'connected':False}):
                 result=BusinessConnections(folder).refresh()
             self.assertTrue(result['pacifica']['service_reachable']);self.assertFalse(result['pacifica']['workspace_connected'])
             self.assertIn('workspace not connected',status_text(result))
@@ -27,6 +27,6 @@ class BusinessTests(unittest.TestCase):
     def test_expired_workspace_does_not_claim_current_access(self):
         with tempfile.TemporaryDirectory() as folder:
             Path(folder,'pacifica-summary.json').write_text(json.dumps({'checked_at':(datetime.now(timezone.utc)-timedelta(days=4)).isoformat(),'contacts':20}))
-            with patch('forgemind.business_connections.requests.get',side_effect=OSError),patch('forgemind.business_connections.vyra_report',return_value={}):
+            with patch('cove.business_connections.requests.get',side_effect=OSError),patch('cove.business_connections.vyra_report',return_value={}):
                 result=BusinessConnections(folder).refresh()
             self.assertFalse(result['pacifica']['workspace_connected'])

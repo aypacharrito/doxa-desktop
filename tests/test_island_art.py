@@ -1,4 +1,4 @@
-"""1.38.2: the Higgsfield island renders in HQ (forgemind/island_art.py, /api/team/island-art/<size>/<key>)."""
+"""1.38.2: the Higgsfield island renders in HQ (cove/island_art.py, /api/team/island-art/<size>/<key>)."""
 import io
 import tempfile
 import unittest
@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from forgemind import island_art
+from cove import island_art
 
 
 def png(path, size=(3000, 1674), color=(40, 30, 90)):

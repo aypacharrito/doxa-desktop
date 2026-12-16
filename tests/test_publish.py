@@ -6,7 +6,7 @@ import time
 import unittest
 from pathlib import Path
 
-from forgemind.publish import Publisher, slug
+from cove.publish import Publisher, slug
 
 
 class PublishTests(unittest.TestCase):

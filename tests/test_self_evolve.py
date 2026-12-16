@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from forgemind.self_evolve import SelfEvolver
+from cove.self_evolve import SelfEvolver
 
 
 class FakeEngine:
@@ -18,15 +18,15 @@ class FakeEngine:
 
 
 def make_project(root: Path) -> None:
-    (root / "forgemind").mkdir(parents=True)
+    (root / "cove").mkdir(parents=True)
     (root / "tests").mkdir()
-    (root / "app.py").write_text("from forgemind.feature import value\nprint(value())\n", encoding="utf-8")
-    (root / "forgemind" / "__init__.py").write_text("", encoding="utf-8")
-    (root / "forgemind" / "feature.py").write_text(
+    (root / "app.py").write_text("from cove.feature import value\nprint(value())\n", encoding="utf-8")
+    (root / "cove" / "__init__.py").write_text("", encoding="utf-8")
+    (root / "cove" / "feature.py").write_text(
         "def value() -> int:\n    return 1\n", encoding="utf-8"
     )
     (root / "tests" / "test_feature.py").write_text(
-        "import unittest\nfrom forgemind.feature import value\n\n"
+        "import unittest\nfrom cove.feature import value\n\n"
         "class T(unittest.TestCase):\n    def test_value(self):\n        self.assertGreaterEqual(value(), 1)\n",
         encoding="utf-8",
     )
@@ -99,12 +99,12 @@ class SelfEvolverTests(unittest.TestCase):
             for _ in range(3):
                 responses.extend(
                     [
-                        {"target_files": ["forgemind/feature.py"], "rationale": "Try again."},
+                        {"target_files": ["cove/feature.py"], "rationale": "Try again."},
                         *[
                             {
                                 "summary": "Same impossible edit.",
                                 "edits": [
-                                    {"path": "forgemind/feature.py", "find": "never present", "replace": "x"}
+                                    {"path": "cove/feature.py", "find": "never present", "replace": "x"}
                                 ],
                                 "new_files": [],
                                 "moves": [],
@@ -142,30 +142,30 @@ class SelfEvolverTests(unittest.TestCase):
             make_project(source)
             engine = FakeEngine(
                 [
-                    {"target_files": ["forgemind/feature.py"], "rationale": "First approach."},
+                    {"target_files": ["cove/feature.py"], "rationale": "First approach."},
                     {
                         "summary": "Invalid first edit.",
-                        "edits": [{"path": "forgemind/feature.py", "find": "not present", "replace": "x"}],
+                        "edits": [{"path": "cove/feature.py", "find": "not present", "replace": "x"}],
                         "new_files": [],
                     },
                     {
                         "summary": "Still invalid after seeing the error.",
-                        "edits": [{"path": "forgemind/feature.py", "find": "also absent", "replace": "x"}],
+                        "edits": [{"path": "cove/feature.py", "find": "also absent", "replace": "x"}],
                         "new_files": [],
                         "moves": [],
                         "deletes": [],
                     },
                     {
                         "summary": "Third invalid proposal.",
-                        "edits": [{"path": "forgemind/feature.py", "find": "never present", "replace": "x"}],
+                        "edits": [{"path": "cove/feature.py", "find": "never present", "replace": "x"}],
                         "new_files": [],
                         "moves": [],
                         "deletes": [],
                     },
-                    {"target_files": ["forgemind/feature.py"], "rationale": "Second approach."},
+                    {"target_files": ["cove/feature.py"], "rationale": "Second approach."},
                     {
                         "summary": "Valid second edit.",
-                        "edits": [{"path": "forgemind/feature.py", "find": "return 1", "replace": "return 3"}],
+                        "edits": [{"path": "cove/feature.py", "find": "return 1", "replace": "return 3"}],
                         "new_files": [],
                     },
                     {"score": 94, "summary": "Goal verified.", "concerns": []},
@@ -178,7 +178,7 @@ class SelfEvolverTests(unittest.TestCase):
             self.assertTrue(result.applied)
             self.assertEqual(result.attempts, 2)
             self.assertTrue(Path(result.campaign_path).is_file())
-            self.assertIn("return 3", (source / "forgemind" / "feature.py").read_text(encoding="utf-8"))
+            self.assertIn("return 3", (source / "cove" / "feature.py").read_text(encoding="utf-8"))
 
     def test_invalid_anchor_is_repaired_before_verification(self) -> None:
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as folder:
@@ -188,15 +188,15 @@ class SelfEvolverTests(unittest.TestCase):
             make_project(source)
             engine = FakeEngine(
                 [
-                    {"target_files": ["forgemind/feature.py"], "rationale": "Feature owns the value."},
+                    {"target_files": ["cove/feature.py"], "rationale": "Feature owns the value."},
                     {
                         "summary": "Initial anchor is wrong.",
-                        "edits": [{"path": "forgemind/feature.py", "find": "missing", "replace": "x"}],
+                        "edits": [{"path": "cove/feature.py", "find": "missing", "replace": "x"}],
                         "new_files": [],
                     },
                     {
                         "summary": "Use an exact anchor from the refreshed source.",
-                        "edits": [{"path": "forgemind/feature.py", "find": "return 1", "replace": "return 4"}],
+                        "edits": [{"path": "cove/feature.py", "find": "return 1", "replace": "return 4"}],
                         "new_files": [],
                         "moves": [],
                         "deletes": [],
@@ -208,7 +208,7 @@ class SelfEvolverTests(unittest.TestCase):
             result = evolver.run_cycle("Return four", engine, use_research=False)
             self.assertTrue(result.applied)
             self.assertTrue(result.tests_passed)
-            self.assertIn("return 4", (source / "forgemind" / "feature.py").read_text(encoding="utf-8"))
+            self.assertIn("return 4", (source / "cove" / "feature.py").read_text(encoding="utf-8"))
 
     def test_duplicate_anchor_is_repaired_with_a_unique_anchor(self) -> None:
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as folder:
@@ -216,24 +216,24 @@ class SelfEvolverTests(unittest.TestCase):
             source = base / "source"
             source.mkdir()
             make_project(source)
-            feature = source / "forgemind" / "feature.py"
+            feature = source / "cove" / "feature.py"
             feature.write_text(
                 "def value() -> int:\n    marker = 1\n    marker = 1\n    return marker\n",
                 encoding="utf-8",
             )
             engine = FakeEngine(
                 [
-                    {"target_files": ["forgemind/feature.py"], "rationale": "Feature owns the marker."},
+                    {"target_files": ["cove/feature.py"], "rationale": "Feature owns the marker."},
                     {
                         "summary": "Ambiguous anchor.",
-                        "edits": [{"path": "forgemind/feature.py", "find": "marker = 1", "replace": "marker = 2"}],
+                        "edits": [{"path": "cove/feature.py", "find": "marker = 1", "replace": "marker = 2"}],
                         "new_files": [],
                     },
                     {
                         "summary": "Use surrounding lines to identify one occurrence.",
                         "edits": [
                             {
-                                "path": "forgemind/feature.py",
+                                "path": "cove/feature.py",
                                 "find": "    marker = 1\n    return marker",
                                 "replace": "    marker = 2\n    return marker",
                             }
@@ -278,11 +278,11 @@ class SelfEvolverTests(unittest.TestCase):
 
     def test_blocker_signature_ignores_run_paths_and_timing_noise(self) -> None:
         first = (
-            "Traceback at C:\\ForgeMind\\runs\\20261008-200355-309146\\candidate\\web.py, line 12\n"
+            "Traceback at C:\\Cove\\runs\\20261008-200355-309146\\candidate\\web.py, line 12\n"
             "ModuleNotFoundError: No module named 'requests'\nRan 15 tests in 0.215s"
         )
         second = (
-            "Traceback at C:\\ForgeMind\\runs\\20261008-201122-998877\\candidate\\web.py, line 44\n"
+            "Traceback at C:\\Cove\\runs\\20261008-201122-998877\\candidate\\web.py, line 44\n"
             "ModuleNotFoundError: No module named 'requests'\nRan 15 tests in 1.913s"
         )
         self.assertEqual(
@@ -298,12 +298,12 @@ class SelfEvolverTests(unittest.TestCase):
             make_project(source)
             engine = FakeEngine(
                 [
-                    {"target_files": ["forgemind/feature.py"], "rationale": "Feature owns the value."},
+                    {"target_files": ["cove/feature.py"], "rationale": "Feature owns the value."},
                     {
                         "summary": "Introduce a capability, but with an accidental syntax error.",
                         "edits": [
                             {
-                                "path": "forgemind/feature.py",
+                                "path": "cove/feature.py",
                                 "find": "    return 1",
                                 "replace": "    return (",
                             }
@@ -314,7 +314,7 @@ class SelfEvolverTests(unittest.TestCase):
                         "summary": "Repair the syntax error.",
                         "edits": [
                             {
-                                "path": "forgemind/feature.py",
+                                "path": "cove/feature.py",
                                 "find": "    return (",
                                 "replace": "    return 2",
                             }
@@ -328,7 +328,7 @@ class SelfEvolverTests(unittest.TestCase):
             result = evolver.run_cycle("Return a larger value", engine, use_research=False)
             self.assertTrue(result.applied)
             self.assertTrue(result.tests_passed)
-            self.assertIn("return 2", (source / "forgemind" / "feature.py").read_text(encoding="utf-8"))
+            self.assertIn("return 2", (source / "cove" / "feature.py").read_text(encoding="utf-8"))
 
     def test_verified_change_applies_and_rolls_back(self) -> None:
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as folder:
@@ -338,12 +338,12 @@ class SelfEvolverTests(unittest.TestCase):
             make_project(source)
             engine = FakeEngine(
                 [
-                    {"target_files": ["forgemind/feature.py"], "rationale": "Feature owns the value."},
+                    {"target_files": ["cove/feature.py"], "rationale": "Feature owns the value."},
                     {
                         "summary": "Increase the demonstrated capability.",
                         "edits": [
                             {
-                                "path": "forgemind/feature.py",
+                                "path": "cove/feature.py",
                                 "find": "    return 1",
                                 "replace": "    return 2",
                             }
@@ -357,9 +357,9 @@ class SelfEvolverTests(unittest.TestCase):
             result = evolver.run_cycle("Return a larger value", engine, use_research=False, auto_apply=True)
             self.assertTrue(result.applied)
             self.assertEqual(result.review_score, 92)
-            self.assertIn("return 2", (source / "forgemind" / "feature.py").read_text(encoding="utf-8"))
+            self.assertIn("return 2", (source / "cove" / "feature.py").read_text(encoding="utf-8"))
             evolver.rollback_last()
-            self.assertIn("return 1", (source / "forgemind" / "feature.py").read_text(encoding="utf-8"))
+            self.assertIn("return 1", (source / "cove" / "feature.py").read_text(encoding="utf-8"))
 
     def test_invalid_edit_is_rejected_without_touching_live_source(self) -> None:
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as folder:
@@ -369,11 +369,11 @@ class SelfEvolverTests(unittest.TestCase):
             make_project(source)
             engine = FakeEngine(
                 [
-                    {"target_files": ["forgemind/feature.py"], "rationale": "Relevant file."},
+                    {"target_files": ["cove/feature.py"], "rationale": "Relevant file."},
                     {
                         "summary": "Broken anchor.",
                         "edits": [
-                            {"path": "forgemind/feature.py", "find": "missing text", "replace": "new text"}
+                            {"path": "cove/feature.py", "find": "missing text", "replace": "new text"}
                         ],
                         "new_files": [],
                     },
@@ -383,7 +383,7 @@ class SelfEvolverTests(unittest.TestCase):
             result = evolver.run_cycle("Make a change", engine, use_research=False, auto_apply=True)
             self.assertFalse(result.applied)
             self.assertEqual(result.status, "rejected")
-            self.assertIn("return 1", (source / "forgemind" / "feature.py").read_text(encoding="utf-8"))
+            self.assertIn("return 1", (source / "cove" / "feature.py").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

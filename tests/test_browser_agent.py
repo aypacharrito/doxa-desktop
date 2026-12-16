@@ -1,7 +1,7 @@
 """Browser agent: action validation, safety gates, and a full mock-DMV booking in a real browser.
 
 The browser tests need Playwright and a Chromium-based browser. They are skipped otherwise.
-Set FORGEMIND_TEST_BROWSER to a browser executable to use a specific one.
+Set COVE_TEST_BROWSER to a browser executable to use a specific one.
 """
 import os
 import re
@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs
 
-from forgemind.browser_agent import BrowserSession, BrowserTask, Element, OwnerFacts, Snapshot, validate
+from cove.browser_agent import BrowserSession, BrowserTask, Element, OwnerFacts, Snapshot, validate
 
 try:
     import playwright  # noqa: F401
@@ -31,7 +31,7 @@ def _windows_browser():
     return None
 
 
-BROWSER = (os.environ.get("FORGEMIND_TEST_BROWSER") or shutil.which("google-chrome") or shutil.which("chromium")
+BROWSER = (os.environ.get("COVE_TEST_BROWSER") or shutil.which("google-chrome") or shutil.which("chromium")
            or (_windows_browser() if os.name == "nt" else None))
 
 PAGES = {

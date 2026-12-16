@@ -2,14 +2,14 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from forgemind.code_graph import build, query
+from cove.code_graph import build, query
 
 
 class CodeGraphTests(unittest.TestCase):
     def test_refresh_and_remove_symbols(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            (root / 'forgemind').mkdir()
+            (root / 'cove').mkdir()
             source = root / 'app.py'
             source.write_text('class Phone:\n def recover(self):\n  reconnect()\n')
             cache = root / 'map.json'

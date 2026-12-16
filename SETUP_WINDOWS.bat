@@ -22,4 +22,4 @@ if errorlevel 1 (
 )
 echo.
 echo Setup complete. Opening Doxa...
-call "%~dp0START_FORGEMIND.bat"
+call "%~dp0START_COVE.bat"

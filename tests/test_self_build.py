@@ -1,8 +1,8 @@
 from pathlib import Path
 import tempfile
 import unittest
-from forgemind.self_build import stage
-from forgemind.self_build import maybe_build
+from cove.self_build import stage
+from cove.self_build import maybe_build
 from types import SimpleNamespace
 from unittest.mock import Mock
 import threading
@@ -25,15 +25,15 @@ class BuildTests(unittest.TestCase):
     def test_copy_contains_code_without_private_data_or_live_mutation(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / 'source'
-            (root / 'forgemind').mkdir(parents=True)
+            (root / 'cove').mkdir(parents=True)
             (root / 'app.py').write_text('original')
-            (root / 'forgemind' / 'agent.py').write_text('tool code')
-            (root / 'forgemind' / 'secret.dpapi').write_bytes(b'private')
+            (root / 'cove' / 'agent.py').write_text('tool code')
+            (root / 'cove' / 'secret.dpapi').write_bytes(b'private')
             (root / 'settings.json').write_text('private')
             target, prompt = stage(root, Path(tmp) / 'builds', 'Add offline editing')
-            self.assertTrue((target / 'forgemind' / 'agent.py').exists())
+            self.assertTrue((target / 'cove' / 'agent.py').exists())
             self.assertFalse((target / 'settings.json').exists())
-            self.assertFalse((target / 'forgemind' / 'secret.dpapi').exists())
+            self.assertFalse((target / 'cove' / 'secret.dpapi').exists())
             (target / 'app.py').write_text('new code')
             self.assertEqual((root / 'app.py').read_text(), 'original')
             self.assertIn('BUILD-RESULT.md', prompt)
@@ -43,8 +43,8 @@ class UpgradeToolTests(unittest.TestCase):
     """2026-11-09 bug: build_doxa_capability crashed with "'WindowsPath' object has no attribute 'strip'"."""
 
     def test_the_upgrade_tool_hands_code_mode_a_folder_it_can_use(self):
-        from forgemind.agent import DoxaTools
-        from forgemind.code_mode import job_folder
+        from cove.agent import DoxaTools
+        from cove.code_mode import job_folder
         seen = {}
 
         def start_code_job(text, task, folder=None, engine="auto", source="YOU", post=True, follow_up=None):
@@ -56,7 +56,7 @@ class UpgradeToolTests(unittest.TestCase):
             app = SimpleNamespace(code_runner=SimpleNamespace(job=None), start_code_job=start_code_job)
             tools = DoxaTools(app)
             from unittest import mock
-            with mock.patch("forgemind.agent.Path.home", return_value=Path(tmp)):
+            with mock.patch("cove.agent.Path.home", return_value=Path(tmp)):
                 note = tools.execute("build_doxa_capability", {"task": "Add a listing writer"})
             self.assertEqual(note, "Code mode started.")
             self.assertTrue(seen["folder"].is_dir())

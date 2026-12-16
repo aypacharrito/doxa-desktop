@@ -9,9 +9,9 @@ from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from forgemind.team import ROOMS
-from forgemind.embed_web import EmbeddedPage, profile_dir
-from forgemind.hq_window import open_hq_window
+from cove.team import ROOMS
+from cove.embed_web import EmbeddedPage, profile_dir
+from cove.hq_window import open_hq_window
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,7 +23,7 @@ state = {'campaign': {'id': 'demo', 'name': 'Design preview', 'goal': 'Fixture d
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
-        super().__init__(*a, directory=str(ROOT / 'forgemind' / 'phone_web'), **kw)
+        super().__init__(*a, directory=str(ROOT / 'cove' / 'phone_web'), **kw)
     def log_message(self, *_):
         pass
     def do_GET(self):
@@ -82,7 +82,7 @@ try:
             if getattr(app, 'page', None):
                 app.page.close()
             app.destroy()
-        from forgemind.embed_web import _user32
+        from cove.embed_web import _user32
         assert not _user32().IsWindow(handle), 'HQ browser survived close'
         time.sleep(1)
     print('PASS: desktop render, campaign dialog, embed, hide/reopen, exact-profile cleanup')

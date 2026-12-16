@@ -9,11 +9,11 @@ import urllib.error
 from types import SimpleNamespace
 from unittest import mock
 
-from forgemind import pacifica
-from forgemind.browser_intent import browser_task_from_chat
-from forgemind.config import Settings
-from forgemind.pacifica import PacificaClient, PacificaError, QuoteDraft, quote_request_from_chat
-from forgemind.phone_delegate import AppPhoneDelegate
+from cove import pacifica
+from cove.browser_intent import browser_task_from_chat
+from cove.config import Settings
+from cove.pacifica import PacificaClient, PacificaError, QuoteDraft, quote_request_from_chat
+from cove.phone_delegate import AppPhoneDelegate
 
 TOKEN = "t" * 40
 BASE = "https://pacifica.example.com"
@@ -212,7 +212,7 @@ class TokenStorageTests(unittest.TestCase):
 
 
 class DesktopFlowTests(unittest.TestCase):
-    """ForgeMindApp methods run against a stand-in app (no Tk window)."""
+    """CoveApp methods run against a stand-in app (no Tk window)."""
 
     def make_app(self, url=BASE):
         messages, shown = [], []
@@ -224,41 +224,41 @@ class DesktopFlowTests(unittest.TestCase):
         return app, messages, shown
 
     def test_card_opens_and_nothing_is_sent_before_approval(self):
-        from app import ForgeMindApp
+        from app import CoveApp
         app, messages, _ = self.make_app()
         draft = quote_request_from_chat("start a quote for Ana Ruiz, full coverage auto")
         with mock.patch.object(pacifica, "token_get", return_value=TOKEN), \
-                mock.patch("forgemind.pacifica_ui.confirm_quote") as card, \
-                mock.patch("forgemind.pacifica.urllib.request.urlopen") as urlopen:
-            ForgeMindApp.offer_quote(app, "start a quote for Ana Ruiz, full coverage auto", draft)
+                mock.patch("cove.pacifica_ui.confirm_quote") as card, \
+                mock.patch("cove.pacifica.urllib.request.urlopen") as urlopen:
+            CoveApp.offer_quote(app, "start a quote for Ana Ruiz, full coverage auto", draft)
         card.assert_called_once()
         self.assertIs(card.call_args.args[1], draft)
         urlopen.assert_not_called()
         self.assertIn("won't send it until you do", messages[-1][1])
 
     def test_not_connected_points_to_settings(self):
-        from app import ForgeMindApp
+        from app import CoveApp
         app, messages, _ = self.make_app(url="")
         draft = quote_request_from_chat("start a quote for Ana Ruiz, auto")
-        with mock.patch("forgemind.pacifica_ui.confirm_quote") as card, \
-                mock.patch("forgemind.pacifica_ui.open_connection") as settings_panel:
-            ForgeMindApp.offer_quote(app, "start a quote for Ana Ruiz, auto", draft)
+        with mock.patch("cove.pacifica_ui.confirm_quote") as card, \
+                mock.patch("cove.pacifica_ui.open_connection") as settings_panel:
+            CoveApp.offer_quote(app, "start a quote for Ana Ruiz, auto", draft)
         card.assert_not_called()
         settings_panel.assert_called_once()
         self.assertIn("Pacifica connection", messages[-1][1])
 
     def test_refused_request_opens_no_card(self):
-        from app import ForgeMindApp
+        from app import CoveApp
         app, messages, _ = self.make_app()
         draft = quote_request_from_chat("start a quote for Ana Ruiz, auto and bind it")
         with mock.patch.object(pacifica, "token_get", return_value=TOKEN), \
-                mock.patch("forgemind.pacifica_ui.confirm_quote") as card:
-            ForgeMindApp.offer_quote(app, "start a quote for Ana Ruiz, auto and bind it", draft)
+                mock.patch("cove.pacifica_ui.confirm_quote") as card:
+            CoveApp.offer_quote(app, "start a quote for Ana Ruiz, auto and bind it", draft)
         card.assert_not_called()
         self.assertIn("never bind", messages[-1][1])
 
     def test_approved_send_posts_once_and_reports_back(self):
-        from app import ForgeMindApp
+        from app import CoveApp
         app, _, _ = self.make_app()
         draft = quote_request_from_chat("start a quote for Ana Ruiz, full coverage auto")
         opener = Recorder()
@@ -267,7 +267,7 @@ class DesktopFlowTests(unittest.TestCase):
         with mock.patch.object(pacifica, "token_get", return_value=TOKEN), \
                 mock.patch.object(pacifica, "PacificaClient",
                                   side_effect=lambda url: real_client(url, lambda: TOKEN, opener)):
-            ForgeMindApp._send_quote(app, draft)
+            CoveApp._send_quote(app, draft)
             event = app.events.get(timeout=5)
             done.set()
         self.assertEqual(event[0], "pacifica_done")
@@ -277,14 +277,14 @@ class DesktopFlowTests(unittest.TestCase):
         self.assertEqual(json.loads(opener.requests[0][0].data)["requestId"], draft.request_id)
 
     def test_failed_send_says_nothing_was_created(self):
-        from app import ForgeMindApp
+        from app import CoveApp
         app, _, _ = self.make_app()
         draft = quote_request_from_chat("start a quote for Ana Ruiz, auto")
         opener = Recorder(error=http_error(405))
         real_client = pacifica.PacificaClient
         with mock.patch.object(pacifica, "PacificaClient",
                                side_effect=lambda url: real_client(url, lambda: TOKEN, opener)):
-            ForgeMindApp._send_quote(app, draft)
+            CoveApp._send_quote(app, draft)
             event = app.events.get(timeout=5)
         self.assertFalse(event[1])
         self.assertIn("Nothing was created", event[2])

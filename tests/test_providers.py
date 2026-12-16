@@ -3,8 +3,8 @@ import threading
 import unittest
 from pathlib import Path
 from unittest.mock import Mock
-from forgemind.config import Settings
-from forgemind.providers import LlamaCppProvider, LocalInference, ModelUsage
+from cove.config import Settings
+from cove.providers import LlamaCppProvider, LocalInference, ModelUsage
 
 
 class ProviderTests(unittest.TestCase):

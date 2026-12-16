@@ -11,11 +11,11 @@ from unittest import mock
 
 from PIL import Image
 
-from forgemind import tickets
-from forgemind.claude_brain import ClaudeBrain
-from forgemind.cloud_brain import CloudBrain
-from forgemind.config import Settings
-from forgemind.phone_delegate import AppPhoneDelegate
+from cove import tickets
+from cove.claude_brain import ClaudeBrain
+from cove.cloud_brain import CloudBrain
+from cove.config import Settings
+from cove.phone_delegate import AppPhoneDelegate
 
 TODAY = date(2026, 11, 5)
 
@@ -345,7 +345,7 @@ class PanelTests(unittest.TestCase):
         app._append = lambda *a: None
         app.refresh_all = lambda: None
         try:
-            from forgemind import tickets_ui
+            from cove import tickets_ui
             window = tickets_ui.open_helper(app, str(photo), "light was yellow")
             helper = window.ticket_helper
             self.assertIsNotNone(helper["state"]["photo"])
@@ -374,14 +374,14 @@ class PanelTests(unittest.TestCase):
 
 class RoutingTests(unittest.TestCase):
     def test_desktop_opens_the_helper(self):
-        from app import ForgeMindApp
+        from app import CoveApp
         offered, text = [], "contest this ticket because the officer misread the sign"
         fake = SimpleNamespace(_voice_dispatch=False, _voice_turn=False, busy=False,
                                input=SimpleNamespace(get=lambda *a: text, delete=lambda *a: None),
                                db=SimpleNamespace(recent_messages=lambda n: [], add_message=lambda *a: None),
                                offer_ticket_help=lambda t, ask: offered.append(ask))
         with mock.patch("app.parse_command", return_value=None):
-            ForgeMindApp.send(fake)
+            CoveApp.send(fake)
         self.assertEqual(len(offered), 1)
         self.assertEqual(offered[0].reason, "because the officer misread the sign")
 

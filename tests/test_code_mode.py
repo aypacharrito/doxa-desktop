@@ -6,10 +6,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-from forgemind import code_mode
-from forgemind.agent import DoxaTools, needs_tools
-from forgemind.cloud_brain import CloudBudget
-from forgemind.code_mode import CodeRunner, code_request, job_folder, parse_claude, parse_codex
+from cove import code_mode
+from cove.agent import DoxaTools, needs_tools
+from cove.cloud_brain import CloudBudget
+from cove.code_mode import CodeRunner, code_request, job_folder, parse_claude, parse_codex
 
 
 class FakeProcess:

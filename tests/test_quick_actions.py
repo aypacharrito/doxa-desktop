@@ -4,7 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
 
-from forgemind.quick_actions import parse_command, launch_app, local_brief
+from cove.quick_actions import parse_command, launch_app, local_brief
 
 
 class QuickActionTests(unittest.TestCase):
@@ -42,9 +42,9 @@ class QuickActionTests(unittest.TestCase):
         self.assertIn('Email is not connected', reply)
 
     def test_stop_cancels_desktop_control_and_interrupts_voice(self):
-        from app import ForgeMindApp
+        from app import CoveApp
         app = SimpleNamespace(_cancel_answer=Mock(), _computer_controls=Mock(), voice=Mock(), _voice_turn=True)
-        ForgeMindApp.stop_jarvis(app)
+        CoveApp.stop_jarvis(app)
         app._computer_controls.cancel.assert_called_once()
         app.voice.interrupt.assert_called_once()  # Stop/Esc stop the turn; listening for "Doxa" stays on
         app.voice.disable.assert_not_called()

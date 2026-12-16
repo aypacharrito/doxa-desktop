@@ -1,4 +1,4 @@
-# ForgeMind staged evolution curriculum
+# Cove staged evolution curriculum
 
 Build capabilities in dependency order. Complete and verify one stage before the next.
 

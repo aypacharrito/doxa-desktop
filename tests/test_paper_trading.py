@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from forgemind.paper_trading import PaperBook
+from cove.paper_trading import PaperBook
 
 
 class PaperTests(unittest.TestCase):

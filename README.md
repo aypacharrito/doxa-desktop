@@ -27,7 +27,7 @@ into the app, the taskbar icon) are missing or fall back.
 3. In Terminal: `cd` into the folder and run `bash SETUP_MAC.command`.
 4. Start Doxa: `./START_DOXA_MAC.command` (or double-click it in Finder; the first time, right-click → Open).
 
-Keys are kept in the macOS Keychain and data in `~/Library/Application Support/ForgeMind`.
+Keys are kept in the macOS Keychain and data in `~/Library/Application Support/Cove`.
 
 ## Optional extras (Windows)
 
@@ -44,7 +44,7 @@ Keys are kept in the macOS Keychain and data in `~/Library/Application Support/F
 - **Code** runs Codex or Claude Code with full access to your PC. Sign in to those tools yourself first.
 - **Plugins** connect other apps by browser sign-in. Payment plugins are read-only until you allow changes.
 
-Your data lives in `%LOCALAPPDATA%\ForgeMind` (chats, memory, settings, keys). Deleting that folder resets Doxa.
+Your data lives in `%LOCALAPPDATA%\Cove` (chats, memory, settings, keys). Deleting that folder resets Doxa.
 
 ## Good to know
 

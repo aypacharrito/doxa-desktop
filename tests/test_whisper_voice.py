@@ -10,10 +10,10 @@ from unittest import mock
 
 import numpy as np
 
-from forgemind import voice, whisper_listen
-from forgemind.config import Settings
-from forgemind.voice import LocalVoice, WakeRouter
-from forgemind.whisper_listen import FRAME, Segmenter
+from cove import voice, whisper_listen
+from cove.config import Settings
+from cove.voice import LocalVoice, WakeRouter
+from cove.whisper_listen import FRAME, Segmenter
 
 
 def model_cached():
@@ -166,15 +166,15 @@ class LocalVoiceTests(unittest.TestCase):
         self.assertIn(("voice_error", "No microphone found"), events)
 
     def test_mic_choice_is_remembered(self):
-        from app import ForgeMindApp
+        from app import CoveApp
         saved = []
         settings = Settings()
         settings.save = lambda: saved.append(settings.voice_enabled)
         fake = SimpleNamespace(voice=SimpleNamespace(enabled=False), settings_data=settings)
         fake.voice.enable = lambda: setattr(fake.voice, "enabled", True)
         fake.voice.disable = lambda: setattr(fake.voice, "enabled", False)
-        ForgeMindApp.toggle_voice(fake)
-        ForgeMindApp.toggle_voice(fake)
+        CoveApp.toggle_voice(fake)
+        CoveApp.toggle_voice(fake)
         self.assertEqual(saved, [True, False])
 
 

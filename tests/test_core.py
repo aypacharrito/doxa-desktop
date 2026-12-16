@@ -5,8 +5,8 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from forgemind.database import MemoryDB
-from forgemind.indexer import chunk_text, index_files, index_folder, read_document
+from cove.database import MemoryDB
+from cove.indexer import chunk_text, index_files, index_folder, read_document
 
 
 class DatabaseTests(unittest.TestCase):

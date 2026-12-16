@@ -5,9 +5,9 @@ import unittest
 import threading
 from pathlib import Path
 from unittest.mock import Mock
-from forgemind.config import Settings
-from forgemind.task_queue import TaskQueue
-from forgemind.task_ui import open_tasks
+from cove.config import Settings
+from cove.task_queue import TaskQueue
+from cove.task_ui import open_tasks
 
 
 class TaskUITests(unittest.TestCase):

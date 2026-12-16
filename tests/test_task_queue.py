@@ -2,8 +2,8 @@ import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from forgemind.task_queue import TaskQueue
-from forgemind.task_tools import calculate,run_one
+from cove.task_queue import TaskQueue
+from cove.task_tools import calculate,run_one
 
 
 class TasksTest(unittest.TestCase):

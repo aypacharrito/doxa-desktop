@@ -3,9 +3,9 @@ import threading
 import unittest
 from pathlib import Path
 from unittest.mock import Mock
-from forgemind.config import Settings
-from forgemind.task_queue import TaskQueue
-from forgemind.task_runner import run_selected
+from cove.config import Settings
+from cove.task_queue import TaskQueue
+from cove.task_runner import run_selected
 
 
 class RunnerTests(unittest.TestCase):

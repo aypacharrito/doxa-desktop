@@ -8,9 +8,9 @@ import types
 import unittest
 from unittest.mock import patch
 
-from forgemind.config import SYSTEM_PROMPT, Settings, system_prompt_for
-from forgemind.engine import LocalEngine
-from forgemind.web import research_web
+from cove.config import SYSTEM_PROMPT, Settings, system_prompt_for
+from cove.engine import LocalEngine
+from cove.web import research_web
 
 
 class PromptTests(unittest.TestCase):

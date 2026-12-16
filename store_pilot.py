@@ -32,8 +32,8 @@ def main():
     fee,margin,orders=estimate(offer)
     text='No AI request made.'
     if args.ai and margin>0:
-        from forgemind.cloud_brain import CloudBrain
-        from forgemind.config import app_data_dir
+        from cove.cloud_brain import CloudBrain
+        from cove.config import app_data_dir
         public={k:str(offer[k])[:500] for k in ('product','audience')}
         prompt=('Design a no-spend validation experiment for the proposed product below. '
                 'Write three distinct filmable 15-second scripts with a visual opening, punchline, and honest interest CTA. '

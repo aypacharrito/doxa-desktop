@@ -7,7 +7,7 @@ Voice input requires an audio capture layer and a speech-recognition model. It i
 1. Start and stop microphone recording from an obvious UI control.
 2. Capture mono PCM audio at a supported sample rate.
 3. Display recording state and elapsed time.
-4. Save a temporary WAV file inside ForgeMind's owned runtime directory.
+4. Save a temporary WAV file inside Cove's owned runtime directory.
 5. Transcribe locally with an optional speech model such as Whisper-compatible inference.
 6. Insert the transcript into the input box for owner review.
 7. Delete temporary audio according to an explicit retention setting.

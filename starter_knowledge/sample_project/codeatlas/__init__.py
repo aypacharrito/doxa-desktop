@@ -1,4 +1,4 @@
-"""Small repository-analysis example used by ForgeMind's starter knowledge."""
+"""Small repository-analysis example used by Cove's starter knowledge."""
 
 from .analyzer import ProjectReport, analyze_project
 

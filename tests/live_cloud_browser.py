@@ -14,11 +14,11 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).parent), str(Path(__file__).parent.parent)]
 
-from forgemind.browser_agent import BrowserSession, BrowserTask, CloudPlanner, make_planner  # noqa: E402
-from forgemind.brain import Brain  # noqa: E402
-from forgemind.claude_brain import ClaudeBrain  # noqa: E402
-from forgemind.cloud_brain import CloudBrain  # noqa: E402
-from forgemind.config import Settings, app_data_dir  # noqa: E402
+from cove.browser_agent import BrowserSession, BrowserTask, CloudPlanner, make_planner  # noqa: E402
+from cove.brain import Brain  # noqa: E402
+from cove.claude_brain import ClaudeBrain  # noqa: E402
+from cove.cloud_brain import CloudBrain  # noqa: E402
+from cove.config import Settings, app_data_dir  # noqa: E402
 from test_browser_cloud import BROWSER, Wizard  # noqa: E402
 
 ANSWERS = {"time": "Wed Nov 12, 9:00 AM", "name": "Test Person", "phone": "818-555-0142", "email": "test.person@example.com"}

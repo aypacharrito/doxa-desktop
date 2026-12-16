@@ -2,7 +2,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import Mock
-from forgemind.opportunity_desk import OpportunityDesk, parse_feed
+from cove.opportunity_desk import OpportunityDesk, parse_feed
 
 
 class OpportunityTests(unittest.TestCase):

@@ -6,9 +6,9 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from forgemind import reels, whisper_listen
-from forgemind.config import Settings
-from forgemind.phone_delegate import AppPhoneDelegate
+from cove import reels, whisper_listen
+from cove.config import Settings
+from cove.phone_delegate import AppPhoneDelegate
 
 REEL = "https://www.instagram.com/reel/C9xYz12AbCd/?igsh=abc123"
 
@@ -97,7 +97,7 @@ class ProcessTests(unittest.TestCase):
 
     def test_video_is_transcribed_and_framed(self):
         import imageio_ffmpeg
-        from forgemind.media import MediaLibrary
+        from cove.media import MediaLibrary
         from tests.test_whisper_voice import synthesize
         with tempfile.TemporaryDirectory() as folder:
             wav, mp4 = Path(folder) / "voice.wav", Path(folder) / "instagram-C9xYz12AbCd.mp4"
@@ -134,13 +134,13 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(kind, "ui")
 
     def test_desktop_posts_each_transcript_and_then_answers_the_question(self):
-        from app import ForgeMindApp
+        from app import CoveApp
         posted, events = [], queue.Queue()
         fake = SimpleNamespace(
             db=SimpleNamespace(add_message=lambda role, text: posted.append((role, text))),
             events=events, media_library=object(), _append=lambda *a: None, refresh_all=lambda: None,
             _set_status=lambda *a: None)
-        fake._post_reel = lambda reply: ForgeMindApp._post_reel(fake, reply)
+        fake._post_reel = lambda reply: CoveApp._post_reel(fake, reply)
         asked = []
         fake._ask_about_reels = lambda question: asked.append(question)
         results = {REEL: {"path": "C:/x.mp4", "transcript": "bake for twenty minutes", "uploader": "chef.ana"}}
@@ -152,7 +152,7 @@ class RoutingTests(unittest.TestCase):
         original = reels.process
         reels.process = fake_process
         try:
-            ForgeMindApp.start_reels(fake, f"{REEL} https://instagram.com/reel/PRIVATE1/ how long does it bake?",
+            CoveApp.start_reels(fake, f"{REEL} https://instagram.com/reel/PRIVATE1/ how long does it bake?",
                                      reels.reel_links(f"{REEL} https://instagram.com/reel/PRIVATE1/"))
             callbacks = [events.get(timeout=5) for _ in range(3)]
         finally:
@@ -243,7 +243,7 @@ class FollowUpTests(unittest.TestCase):
             self.assertEqual(folder, Path.home() / "Downloads" / "Doxa reels")
 
     def test_desktop_routes_a_follow_up_to_the_reel_pipeline(self):
-        from app import ForgeMindApp
+        from app import CoveApp
         started = []
         text = "no download them noo download them"
         fake = SimpleNamespace(_voice_dispatch=False, _voice_turn=False, busy=False,
@@ -252,13 +252,13 @@ class FollowUpTests(unittest.TestCase):
                                start_reels=lambda t, links: started.append((t, links)))
         from unittest import mock
         with mock.patch("app.parse_command", return_value=None):
-            ForgeMindApp.send(fake)
+            CoveApp.send(fake)
         self.assertEqual(len(started), 1)
         self.assertEqual(len(started[0][1]), 3)
 
 
 class PromptTests(unittest.TestCase):
     def test_model_is_told_it_can_handle_reel_links(self):
-        from forgemind.config import CHAT_CORE_PROMPT
+        from cove.config import CHAT_CORE_PROMPT
         self.assertIn("Never say you cannot open, download, convert", CHAT_CORE_PROMPT)
         self.assertIn(r"Downloads\Doxa reels", CHAT_CORE_PROMPT)

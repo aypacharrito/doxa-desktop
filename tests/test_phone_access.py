@@ -14,10 +14,10 @@ import urllib.request
 from pathlib import Path
 from types import SimpleNamespace
 
-from forgemind.browser_agent import Element, Snapshot
-from forgemind.browser_control import BrowserController
-from forgemind.phone_bridge import PhoneAccess, PhoneError, PhoneServer, Tunnel, phone_link
-from forgemind.phone_delegate import AppPhoneDelegate
+from cove.browser_agent import Element, Snapshot
+from cove.browser_control import BrowserController
+from cove.phone_bridge import PhoneAccess, PhoneError, PhoneServer, Tunnel, phone_link
+from cove.phone_delegate import AppPhoneDelegate
 
 
 def wait_until(predicate, timeout=5.0):
@@ -142,7 +142,7 @@ class FakeDelegate:
 
     def push_register(self, token):
         self.pushed = token
-        from forgemind.phone_bridge import PUSH_TOKEN
+        from cove.phone_bridge import PUSH_TOKEN
         if not PUSH_TOKEN.fullmatch(token):
             raise PhoneError(400, "Not a valid Expo push token.")
         return {"ok": True}
@@ -281,7 +281,7 @@ class StreamingTests(PhoneServerTests):
 
 class NotifierTests(unittest.TestCase):
     def test_sends_to_registered_phones_and_drops_dead_tokens(self):
-        from forgemind.phone_bridge import PushNotifier
+        from cove.phone_bridge import PushNotifier
         with tempfile.TemporaryDirectory() as folder:
             access = PhoneAccess(Path(folder) / "phone.json")
             access.add_push_token("ExponentPushToken[aaaaaaaaaaaa]")
@@ -300,7 +300,7 @@ class NotifierTests(unittest.TestCase):
             self.assertTrue(PhoneAccess(Path(folder) / "phone.json").data["push_tokens"])  # saved
 
     def test_no_phones_no_network(self):
-        from forgemind.phone_bridge import PushNotifier
+        from cove.phone_bridge import PushNotifier
         with tempfile.TemporaryDirectory() as folder:
             calls = []
             PushNotifier(PhoneAccess(Path(folder) / "p.json"), post=calls.append).send("t", "b", background=False)
@@ -350,7 +350,7 @@ class TunnelTests(unittest.TestCase):
 
     def test_missing_cloudflared_is_explained(self):
         tunnel = Tunnel(8790, exe=None)
-        import forgemind.phone_bridge as bridge
+        import cove.phone_bridge as bridge
         original = bridge.find_cloudflared
         bridge.find_cloudflared = lambda: None
         try:
@@ -380,7 +380,7 @@ class DelegateTests(unittest.TestCase):
                 yield "here you go."
 
         journal = SimpleNamespace(start=lambda t: "r1", first_response=lambda r: None, finish=lambda *a: None)
-        from forgemind.config import Settings
+        from cove.config import Settings
         app = SimpleNamespace(db=DB(), engine=SimpleNamespace(loaded=loaded, model_name="Qwen3.5-9B"),
                               inference=Inference(), run_journal=journal, events=queue.Queue(), busy=False,
                               settings_data=Settings(auto_research=False),

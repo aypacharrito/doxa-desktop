@@ -7,8 +7,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from forgemind.lab_worker import ngram_score, ngram_train, run_job, split_corpus
-from forgemind.research_lab import LabSession, ResearchLab, starter_corpus, validate_spec
+from cove.lab_worker import ngram_score, ngram_train, run_job, split_corpus
+from cove.research_lab import LabSession, ResearchLab, starter_corpus, validate_spec
 
 
 class ResearchLabTests(unittest.TestCase):
@@ -62,7 +62,7 @@ class ResearchLabTests(unittest.TestCase):
         identifier = self.lab.create(self.digest, {"family": "ngram"})
         with self.lab.connection() as db:
             db.execute("UPDATE runs SET status='running',owner_pid=123456 WHERE id=?", (identifier,))
-        with patch("forgemind.research_lab._alive", return_value=True):
+        with patch("cove.research_lab._alive", return_value=True):
             with self.assertRaises(RuntimeError):
                 self.lab.acquire()
 
@@ -70,7 +70,7 @@ class ResearchLabTests(unittest.TestCase):
         identifier = self.lab.create(self.digest, {"family": "gru"})
         with self.lab.connection() as db:
             db.execute("UPDATE runs SET status='running',owner_pid=123456 WHERE id=?", (identifier,))
-        with patch("forgemind.research_lab._alive", return_value=False):
+        with patch("cove.research_lab._alive", return_value=False):
             self.lab.recover()
         self.assertEqual(self.lab.runs()[0]["status"], "paused")
 
@@ -145,7 +145,7 @@ class ResearchLabTests(unittest.TestCase):
         with self.lab.connection() as db:
             db.execute("UPDATE runs SET status='running',owner_pid=123456 WHERE id=?", (identifier,))
         reopened = ResearchLab(self.lab.root)
-        with patch("forgemind.research_lab._alive", return_value=False):
+        with patch("cove.research_lab._alive", return_value=False):
             reopened.recover()
         self.assertEqual(reopened.runs()[0]["status"], "completed")
         self.assertEqual(reopened.runs()[0]["result"]["validation_nll"], result["validation_nll"])

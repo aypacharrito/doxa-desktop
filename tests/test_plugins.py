@@ -4,10 +4,10 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from forgemind.agent import needs_tools, status_for
-from forgemind.claude_brain import ClaudeBrain
-from forgemind.cloud_brain import CloudBudget
-from forgemind.plugins import MCP_BETA, PluginStore
+from cove.agent import needs_tools, status_for
+from cove.claude_brain import ClaudeBrain
+from cove.cloud_brain import CloudBudget
+from cove.plugins import MCP_BETA, PluginStore
 from test_agent import FakeClient, FakeTools, text_event, turn
 
 

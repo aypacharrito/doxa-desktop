@@ -10,10 +10,10 @@ from unittest import mock
 
 import numpy as np
 
-from forgemind import voice, whisper_listen
-from forgemind.config import Settings
-from forgemind.voice import LocalVoice, WakeRouter
-from forgemind.voice_ui import level_fraction
+from cove import voice, whisper_listen
+from cove.config import Settings
+from cove.voice import LocalVoice, WakeRouter
+from cove.voice_ui import level_fraction
 
 
 class WakeVariantTests(unittest.TestCase):
@@ -116,12 +116,12 @@ class LocalVoiceTests(unittest.TestCase):
         self.assertEqual(len(FakeListener.made), 2)  # listening again after the speech was cut off
 
     def test_app_stop_button_keeps_the_mic_on(self):
-        from app import ForgeMindApp
+        from app import CoveApp
         calls = []
         fake = SimpleNamespace(_cancel_answer=SimpleNamespace(set=lambda: None), _voice_turn=True,
                                voice=SimpleNamespace(interrupt=lambda: calls.append("interrupt"),
                                                      disable=lambda: calls.append("disable")))
-        ForgeMindApp.stop_jarvis(fake)
+        CoveApp.stop_jarvis(fake)
         self.assertEqual(calls, ["interrupt"])
 
 

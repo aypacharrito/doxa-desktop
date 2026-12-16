@@ -15,8 +15,8 @@ if not errorlevel 1 (
   if not errorlevel 1 goto done
 )
 echo Downloading cloudflared from Cloudflare's official GitHub releases...
-if not exist "%LOCALAPPDATA%\ForgeMind\bin" mkdir "%LOCALAPPDATA%\ForgeMind\bin"
-powershell -NoProfile -Command "Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe' -OutFile \"$env:LOCALAPPDATA\ForgeMind\bin\cloudflared.exe\""
+if not exist "%LOCALAPPDATA%\Cove\bin" mkdir "%LOCALAPPDATA%\Cove\bin"
+powershell -NoProfile -Command "Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe' -OutFile \"$env:LOCALAPPDATA\Cove\bin\cloudflared.exe\""
 if errorlevel 1 (
   echo Download failed. Check your internet connection and try again.
   pause

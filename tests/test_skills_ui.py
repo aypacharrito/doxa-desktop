@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from forgemind import jarvis_ui, skills, win_identity
+from cove import jarvis_ui, skills, win_identity
 
 HERE = Path(__file__).resolve().parent.parent
 
@@ -56,13 +56,13 @@ class FakeInput:
 
 class RunSkillTests(unittest.TestCase):
     def make_app(self):
-        from app import ForgeMindApp
+        from app import CoveApp
         posted, shown, status = [], [], []
         app = SimpleNamespace(busy=False, input=FakeInput(),
                               db=SimpleNamespace(add_message=lambda role, text: posted.append((role, text))),
                               _append=lambda tag, text: shown.append(text), refresh_all=lambda: None,
                               _set_status=lambda text, error=False: status.append(text))
-        return ForgeMindApp, app, posted, status
+        return CoveApp, app, posted, status
 
     def test_checklist_answers_instantly_without_the_model(self):
         cls, app, posted, _ = self.make_app()
@@ -134,7 +134,7 @@ class TaskbarIdentityTests(unittest.TestCase):
         try:
             root.update_idletasks()
             hwnd = int(root.wm_frame(), 16)
-            icon = HERE / "forgemind" / "doxa.ico"
+            icon = HERE / "cove" / "doxa.ico"
             self.assertTrue(win_identity.apply_to_window(hwnd, icon))
             self.assertEqual(win_identity.read_window_property(hwnd, "ID"), "Doxa.Desktop")
             self.assertEqual(win_identity.read_window_property(hwnd, "RelaunchDisplayNameResource"), "Doxa")

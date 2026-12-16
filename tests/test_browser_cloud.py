@@ -13,10 +13,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from urllib.parse import parse_qs, urlencode, urlparse
 
-from forgemind.browser_agent import (CLOUD_PLANNER_SYSTEM, BrowserSession, BrowserTask, CloudPlanner, Element,
+from cove.browser_agent import (CLOUD_PLANNER_SYSTEM, BrowserSession, BrowserTask, CloudPlanner, Element,
                                      LocalPlanner, PlannerUnavailable, PrivacyMask, Snapshot, make_planner,
                                      parse_action, planner_ready)
-from forgemind.cloud_brain import CloudBudget
+from cove.cloud_brain import CloudBudget
 from test_browser_agent import BROWSER, HAVE_PLAYWRIGHT, find
 
 PHONE, EMAIL = "818-555-0100", "david@example.com"

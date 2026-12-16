@@ -4,7 +4,7 @@ import threading
 import unittest
 from pathlib import Path
 
-from forgemind.team import TeamRunner, TeamStore
+from cove.team import TeamRunner, TeamStore
 
 SCRIPTS = json.dumps([
     {"angle": "Pain", "hook": "Your paper towel bill is lying to you", "script": "Show roll... ", "cta": "Link in bio",

@@ -9,12 +9,12 @@ import urllib.request
 from pathlib import Path
 from types import SimpleNamespace
 
-from forgemind.agent import needs_tools
-from forgemind.brain import Brain
-from forgemind.config import Settings
-from forgemind.database import MemoryDB as Database
-from forgemind.phone_bridge import PhoneAccess, PhoneServer
-from forgemind.screen_agent import ClaudeScreenEngine, ScreenJob
+from cove.agent import needs_tools
+from cove.brain import Brain
+from cove.config import Settings
+from cove.database import MemoryDB as Database
+from cove.phone_bridge import PhoneAccess, PhoneServer
+from cove.screen_agent import ClaudeScreenEngine, ScreenJob
 from test_phone_access import FakeDelegate
 
 

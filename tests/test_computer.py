@@ -8,7 +8,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from forgemind.computer import ComputerTask, Controls, DesktopBackend, DesktopLease, Interrupted, validate_action
+from cove.computer import ComputerTask, Controls, DesktopBackend, DesktopLease, Interrupted, validate_action
 
 
 class FakeDesktop:
@@ -248,13 +248,13 @@ class ComputerTests(unittest.TestCase):
         self.assertEqual(self.runner(vision).run()["status"], "stopped")
 
     def test_application_close_waits_for_input_cleanup(self):
-        from app import ForgeMindApp
+        from app import CoveApp
         fake = SimpleNamespace(_closing=False, _stop_evolution=threading.Event(), _research_session=None,
                                _cancel_answer=threading.Event(), voice=SimpleNamespace(disable=Mock()),
                                _computer_controls=self.controls, _set_status=Mock(),
                                after=Mock(), _on_close=Mock(), destroy=Mock(),
                                settings_data=SimpleNamespace(backup_folder=""))
-        ForgeMindApp._on_close(fake)
+        CoveApp._on_close(fake)
         self.assertTrue(fake._closing)
         self.assertTrue(fake._cancel_answer.is_set())
         fake.voice.disable.assert_called_once()
@@ -262,24 +262,24 @@ class ComputerTests(unittest.TestCase):
         fake.destroy.assert_not_called()
         fake.after.assert_called_once()
         fake._computer_controls = None
-        ForgeMindApp._on_close(fake)
+        CoveApp._on_close(fake)
         fake.destroy.assert_called_once()
 
     def test_application_close_waits_for_training_checkpoint(self):
-        from app import ForgeMindApp
+        from app import CoveApp
         session = SimpleNamespace(stop=Mock(), tick=Mock(), active=True)
         fake = SimpleNamespace(_closing=False, _stop_evolution=threading.Event(),
                                _cancel_answer=threading.Event(), voice=SimpleNamespace(disable=Mock()),
                                _research_session=session, _computer_controls=None,
                                _set_status=Mock(), after=Mock(), _on_close=Mock(), destroy=Mock(),
                                settings_data=SimpleNamespace(backup_folder=""))
-        ForgeMindApp._on_close(fake)
+        CoveApp._on_close(fake)
         session.stop.assert_called_once()
         session.tick.assert_called_once()
         fake.destroy.assert_not_called()
         fake.after.assert_called_once_with(250, fake._on_close)
         session.active = False
-        ForgeMindApp._on_close(fake)
+        CoveApp._on_close(fake)
         self.assertIsNone(fake._research_session)
         fake.destroy.assert_called_once()
 

@@ -15,9 +15,9 @@ from pathlib import Path
 from types import SimpleNamespace
 from urllib.parse import parse_qs, urlparse
 
-from forgemind import mcp_oauth
-from forgemind.plugin_catalog import BY_ID, CATALOG, GROUPS, find, match_url
-from forgemind.plugins import PluginStore
+from cove import mcp_oauth
+from cove.plugin_catalog import BY_ID, CATALOG, GROUPS, find, match_url
+from cove.plugins import PluginStore
 from test_plugins import MemorySecrets
 
 MCP = "https://mcp.example.com/mcp"
@@ -229,7 +229,7 @@ class PageTests(unittest.TestCase):
         app.settings_data = SimpleNamespace(pacifica_url="")
         app.phone_access = SimpleNamespace(data={"enabled": True})
         app.show_brains = app.show_calendar = app.show_phone = lambda: None
-        from forgemind.plugins_ui import PluginsPage
+        from cove.plugins_ui import PluginsPage
         self.page = PluginsPage(app)
 
     def tearDown(self):
@@ -344,8 +344,8 @@ class ReadOnlyPaymentTests(unittest.TestCase):
         self.assertNotIn("toolset", servers["notion"])
 
     def test_claude_gets_the_tool_switches_but_the_api_server_entry_stays_clean(self):
-        from forgemind.claude_brain import ClaudeBrain
-        from forgemind.cloud_brain import CloudBudget
+        from cove.claude_brain import ClaudeBrain
+        from cove.cloud_brain import CloudBudget
         from test_agent import FakeClient, FakeTools, text_event, turn
         with tempfile.TemporaryDirectory() as root:
             (Path(root) / "anthropic-key.dpapi").write_bytes(b"x")

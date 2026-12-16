@@ -3,9 +3,9 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
-from forgemind.login_vault import LoginVault, origin, fill_login
-from forgemind.phone_bridge import Tunnel
-from forgemind.knowledge import reel_search
+from cove.login_vault import LoginVault, origin, fill_login
+from cove.phone_bridge import Tunnel
+from cove.knowledge import reel_search
 
 
 class Store:
